@@ -14,7 +14,7 @@ internal sealed class FakeFirstLogon(FakeDeploymentTools tools) : IFirstLogon
 
     public Exception? Failure { get; init; }
 
-    public void SetUp(AgentFirstLogon firstLogon)
+    public Task SetUpAsync(AgentFirstLogon firstLogon, CancellationToken cancellationToken)
     {
         tools.Note("first logon");
 
@@ -24,5 +24,7 @@ internal sealed class FakeFirstLogon(FakeDeploymentTools tools) : IFirstLogon
         }
 
         SetUps.Add(firstLogon);
+
+        return Task.CompletedTask;
     }
 }

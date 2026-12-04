@@ -9,7 +9,7 @@ namespace DDT.Agent.InstalledPhase;
 // Writes nothing, because the registry is this computer's.
 public sealed class DryRunFirstLogon(AgentLog log) : IFirstLogon
 {
-    public void SetUp(AgentFirstLogon firstLogon)
+    public Task SetUpAsync(AgentFirstLogon firstLogon, CancellationToken cancellationToken)
     {
         ArgumentNullException.ThrowIfNull(firstLogon);
 
@@ -21,6 +21,9 @@ public sealed class DryRunFirstLogon(AgentLog log) : IFirstLogon
         if (firstLogon.AutoLogon is { } autoLogon)
         {
             log.Information($"Dry run: in Windows, Winlogon would sign in as {FirstLogonTexts.Account(autoLogon)} {autoLogon.Count} time{(autoLogon.Count == 1 ? "" : "s")}.");
+            log.Information("Dry run: in Windows, a SYSTEM task would delete the automatic logon's password after the last logon.");
         }
+
+        return Task.CompletedTask;
     }
 }

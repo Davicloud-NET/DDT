@@ -57,13 +57,13 @@ internal sealed class InstalledPhaseConsole(IDeploySession? session, ConsoleStat
             return false;
         }
 
-        SetUpFirstLogon();
+        await SetUpFirstLogonAsync(cancellationToken).ConfigureAwait(false);
 
         return true;
     }
 
     // A failure here is a warning: the run is done.
-    private void SetUpFirstLogon()
+    private async Task SetUpFirstLogonAsync(CancellationToken cancellationToken)
     {
         if (_firstLogon is not { } read || firstLogon is null)
         {
@@ -74,7 +74,7 @@ internal sealed class InstalledPhaseConsole(IDeploySession? session, ConsoleStat
 
         try
         {
-            firstLogon.SetUp(read);
+            await firstLogon.SetUpAsync(read, cancellationToken).ConfigureAwait(false);
             log.Information($"Set up {FirstLogonTexts.Summary(read)}, from the next start of Windows.");
         }
         catch (Exception exception) when (exception is Win32Exception or IOException or UnauthorizedAccessException or SecurityException)

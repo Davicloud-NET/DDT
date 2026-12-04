@@ -9,5 +9,5 @@ namespace DDT.Agent.InstalledPhase;
 // Sets up the first-logon commands and the automatic logon for the next start of Windows, once DDT's session is gone.
 public interface IFirstLogon
 {
-    void SetUp(AgentFirstLogon firstLogon);
+    Task SetUpAsync(AgentFirstLogon firstLogon, CancellationToken cancellationToken);
 }

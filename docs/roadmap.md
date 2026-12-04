@@ -219,9 +219,10 @@ Three parts, each a pull request that works by itself. All three are built.
        writes one script to `%ProgramData%\DDT\FirstLogon` (SYSTEM and administrators only) and one
        RunOnce value that starts it, and sets the automatic logon with the password as an LSA
        secret. Both take effect from the next start of Windows, after the agent has removed itself.
-     - Known leftovers: the LSA secret stays after the last automatic logon, readable by SYSTEM
-       and administrators only. An automatic logon as an account that is no administrator never
-       runs the commands, and their script and RunOnce value stay.
+     - The LSA secret goes about a minute after the last automatic logon: a SYSTEM task deletes
+       it, then the task and its script remove themselves.
+     - Known leftover: an automatic logon as an account that is no administrator never runs the
+       commands, and their script and RunOnce value stay.
    - A deployment record. [Tattoo]
      - `HKLM\SOFTWARE\Davicloud\DDT\Deployment`, strings: SequenceName, SequenceId,
        SequenceRevision, RunId, Result, DeployedUtc, ImageName, DdtVersion, ServerName.

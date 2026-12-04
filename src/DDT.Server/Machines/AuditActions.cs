@@ -94,6 +94,10 @@ public static class AuditActions
     public const string ConsoleLogoUploaded = "console.logo.uploaded";
     public const string ConsoleLogoRemoved = "console.logo.removed";
     public const string AdministratorCreated = "administrator.created";
+
+    // A start put back the backup from before a failed update.
+    public const string DatabaseRestored = "database.restored";
+
     public const string CertificateReplaced = "certificate.replaced";
     public const string CertificateConfirmed = "certificate.confirmed";
     public const string CertificateRolledBack = "certificate.rolled-back";

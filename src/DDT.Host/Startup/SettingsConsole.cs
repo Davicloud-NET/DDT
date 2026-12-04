@@ -95,7 +95,7 @@ public static class SettingsConsole
 
         DdtOptions options = builder.Configuration.GetSection(DdtOptions.SectionName).Get<DdtOptions>() ?? new DdtOptions();
 
-        builder.Services.AddDdtData(builder.Configuration, options);
+        builder.Services.AddDdtData(builder.Configuration, options, new DatabaseStart(HostVersion.Informational, MayRestore: false));
         builder.Services.AddDdtSettings();
         builder.Services.AddDdtAuthentication(builder.Configuration, options);
         builder.Services.AddDdtMachines();

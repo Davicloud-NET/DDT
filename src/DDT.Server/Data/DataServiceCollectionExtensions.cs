@@ -6,6 +6,7 @@ using DDT.Server.Configuration;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
+using Microsoft.Extensions.DependencyInjection.Extensions;
 
 namespace DDT.Server.Data;
 
@@ -14,11 +15,13 @@ public static class DataServiceCollectionExtensions
     public static IServiceCollection AddDdtData(
         this IServiceCollection services,
         IConfiguration configuration,
-        DdtOptions options)
+        DdtOptions options,
+        DatabaseStart start)
     {
         ArgumentNullException.ThrowIfNull(services);
         ArgumentNullException.ThrowIfNull(configuration);
         ArgumentNullException.ThrowIfNull(options);
+        ArgumentNullException.ThrowIfNull(start);
 
         string connection = configuration.GetConnectionString(DatabaseProviders.ConnectionStringName) ?? string.Empty;
 
@@ -50,6 +53,8 @@ public static class DataServiceCollectionExtensions
                 break;
         }
 
+        services.AddSingleton(start);
+        services.TryAddSingleton(TimeProvider.System);
         services.AddHostedService<DatabaseInitializer>();
 
         return services;

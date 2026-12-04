@@ -2,7 +2,6 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // Part of DDT, the Davicloud Deployment Toolkit. Additional terms under GPL section 7 apply, see NOTICE.
 
-using System.Reflection;
 using DDT.Contracts;
 using DDT.Contracts.Agents;
 using DDT.Host.Helper;
@@ -68,6 +67,13 @@ if (HelperService.Handles(args))
 if (BackupConsole.Handles(args))
 {
     Environment.ExitCode = BackupConsole.Run(args, Console.Out);
+
+    return;
+}
+
+if (RestoreConsole.Handles(args))
+{
+    Environment.ExitCode = RestoreConsole.Run(args, Console.Out);
 
     return;
 }
@@ -144,7 +150,7 @@ builder.Services.AddAntiforgery(antiforgery =>
         : CookieSecurePolicy.SameAsRequest;
 });
 
-builder.Services.AddDdtData(builder.Configuration, options);
+builder.Services.AddDdtData(builder.Configuration, options, new DatabaseStart(HostVersion.Informational, MayRestore: true));
 builder.Services.AddDdtSettings();
 builder.Services.AddDdtAuthentication(builder.Configuration, options);
 builder.Services.AddDdtAuthorization();
@@ -158,8 +164,7 @@ builder.Services.AddDdtApplications();
 builder.Services.AddDdtRecords();
 builder.Services.AddDdtAutopilot();
 
-string version = typeof(Program).Assembly.GetCustomAttribute<AssemblyInformationalVersionAttribute>()?.InformationalVersion ?? "unknown";
-builder.Services.AddSingleton(AboutCatalog.Load(version, Path.Combine(AppContext.BaseDirectory, "legal")));
+builder.Services.AddSingleton(AboutCatalog.Load(HostVersion.Informational, Path.Combine(AppContext.BaseDirectory, "legal")));
 
 // Comes after the data services, so hosted services start in dependency order. Comes before the endpoint check,
 // because the pxe role adds a Kestrel endpoint, and that changes which settings Kestrel honours.

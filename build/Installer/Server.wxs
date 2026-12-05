@@ -111,6 +111,17 @@
     </ComponentGroup>
 
     <!-- Quiet exec, since an EXE action opens a console window. Its command line is the property named like the action. -->
+    <!-- An upgrade whose server does not come up fails here, and Windows Installer puts the version before back. -->
+    <SetProperty Id="WaitStarted"
+                 Value="&quot;[#DDTHostExe]&quot; setup wait-started"
+                 Before="WaitStarted"
+                 Sequence="execute" />
+    <CustomAction Id="WaitStarted"
+                  BinaryRef="Wix4UtilCA_$(sys.BUILDARCHSHORT)"
+                  DllEntry="WixQuietExec"
+                  Execute="deferred"
+                  Impersonate="no"
+                  Return="check" />
     <!-- As SYSTEM, after the service made its root. Failing only costs a browser warning. -->
     <SetProperty Id="TrustRoot"
                  Value="&quot;[#DDTHostExe]&quot; setup trust-root"
@@ -211,7 +222,9 @@
                   Return="ignore" />
 
     <InstallExecuteSequence>
-      <Custom Action="TrustRoot" After="StartServices" Condition="NOT REMOVE" />
+      <!-- A first install only: the service's account can write the file this trusts, and an upgrade may be started from the web. -->
+      <Custom Action="TrustRoot" After="StartServices" Condition="NOT Installed AND NOT WIX_UPGRADE_DETECTED" />
+      <Custom Action="WaitStarted" After="StartServices" Condition="WIX_UPGRADE_DETECTED AND NOT REMOVE" />
       <Custom Action="RollbackTrustRoot" Before="TrustRoot" Condition="NOT Installed AND NOT WIX_UPGRADE_DETECTED" />
       <Custom Action="TrustLocalProxy"
               Before="StartServices"

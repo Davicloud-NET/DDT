@@ -11,7 +11,9 @@
            UpgradeCode="6ED34445-0465-4599-BDE3-C991D89201BF"
            Scope="perMachine">
 
-    <MajorUpgrade DowngradeErrorMessage="A newer version of the DDT Deployment Server is already installed." />
+    <!-- Inside the transaction, so a failed upgrade puts the version before back. The default would leave neither. -->
+    <MajorUpgrade Schedule="afterInstallInitialize"
+                  DowngradeErrorMessage="A newer version of the DDT Deployment Server is already installed." />
     <MediaTemplate EmbedCab="yes" />
 
     <!-- Windows Installer reports Windows 8.1 to msiexec, so the build comes from the registry. 17763 is version 1809. -->

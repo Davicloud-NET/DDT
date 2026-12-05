@@ -13,12 +13,14 @@ using DDT.Server.Certificates;
 namespace DDT.Host.Startup;
 
 // Verbs the MSI runs as SYSTEM. trust-root: the server's own browser trusts DDT without a warning. iis: IIS serves DDT
-// under a name and certificate of its own. adk: Microsoft's ADK, for building boot images.
+// under a name and certificate of its own. adk: Microsoft's ADK, for building boot images. wait-started: an upgrade
+// fails, and is undone, unless the server comes up.
 public static class SetupConsole
 {
     private const string Usage =
         "Usage, on Windows: DDT.Host setup trust-root; DDT.Host setup untrust-root; " +
-        "DDT.Host setup iis <host name> <certificate thumbprint>; DDT.Host setup remove-iis; or DDT.Host setup adk.";
+        "DDT.Host setup iis <host name> <certificate thumbprint>; DDT.Host setup remove-iis; DDT.Host setup adk; " +
+        "or DDT.Host setup wait-started.";
 
     public static bool Handles(string[] args) => args is ["setup", ..];
 
@@ -53,6 +55,9 @@ public static class SetupConsole
 
             case ["setup", "adk", "background"]:
                 return StartAdkInBackground(output);
+
+            case ["setup", "wait-started"]:
+                return WaitStarted(output, configuration ?? Configuration(), StartWait.ForThisServer());
 
             default:
                 output.WriteLine(Usage);
@@ -119,6 +124,21 @@ public static class SetupConsole
         }
 
         return 0;
+    }
+
+    public static int WaitStarted(TextWriter output, IConfiguration configuration, StartWait wait)
+    {
+        ArgumentNullException.ThrowIfNull(output);
+        ArgumentNullException.ThrowIfNull(wait);
+
+        if (StartWait.AddressIn(configuration) is not { } address)
+        {
+            output.WriteLine("No Kestrel endpoint is configured, so the server's start wasn't checked.");
+
+            return 0;
+        }
+
+        return Report(wait.Run(address), output);
     }
 
     private static int PublishToIis(string host, string thumbprint, TextWriter output, IConfiguration configuration, IisSite iis)

@@ -45,6 +45,26 @@ public sealed class SetupConsoleTests
         Assert.Contains(Path.Combine(folder, "ddt-root.pem"), output.ToString(), StringComparison.Ordinal);
     }
 
+    [Fact]
+    public void AnUpgradeWithNoEndpointIsNotChecked()
+    {
+        using StringWriter output = new();
+        StartWait wait = new(() => throw new InvalidOperationException(), _ => false, _ => { }, TimeProvider.System);
+
+        Assert.Equal(0, SetupConsole.WaitStarted(output, Configuration(), wait));
+        Assert.Contains("wasn't checked", output.ToString(), StringComparison.Ordinal);
+    }
+
+    [Fact]
+    public void AnUpgradeWhoseServerDoesNotComeUpFails()
+    {
+        using StringWriter output = new();
+        StartWait wait = new(() => (false, 0), _ => false, _ => { }, TimeProvider.System);
+
+        Assert.Equal(1, SetupConsole.WaitStarted(output, Configuration(("Kestrel:Endpoints:Https:Url", "https://*:8443")), wait));
+        Assert.Contains("isn't running", output.ToString(), StringComparison.Ordinal);
+    }
+
     private static IConfiguration Configuration(params (string Key, string Value)[] settings) =>
         new ConfigurationBuilder().AddInMemoryCollection(settings.Select(setting => new KeyValuePair<string, string?>(setting.Key, setting.Value))).Build();
 }

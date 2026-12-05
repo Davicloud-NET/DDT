@@ -209,6 +209,14 @@ public static partial class ServerMessages
         "sequence.partitionAfterImage",
         "The disk has to be partitioned before the image is applied.");
 
+    public static readonly MessageTemplate SequenceDiskChoiceDiffers = Define(
+        "sequence.diskChoiceDiffers",
+        "Every step that erases the disk needs the same disk choice, because the run picks the disk before it starts.");
+
+    public static readonly MessageTemplate SequenceDiskChoiceUnknown = Define(
+        "sequence.diskChoiceUnknown",
+        "This disk choice is unknown.");
+
     public static readonly MessageTemplate SequenceSystemPartitionSize = Define(
         "sequence.systemPartitionSize",
         "The system partition needs {min} to {max} MB.");

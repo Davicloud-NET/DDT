@@ -12,4 +12,7 @@ public enum ConsoleRemedy
 
     // The agent has stopped. Restarting the machine from the network starts it over.
     Restart,
+
+    // Nothing picked the disk. Choose the sequence here again, then the disk.
+    ChooseDisk,
 }

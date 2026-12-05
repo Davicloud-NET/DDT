@@ -12,6 +12,7 @@ import {
   valuesComputerName,
   type MachineSequenceResolution,
 } from "@/rules/rules";
+import type { DiskChoice } from "@/sequences/diskChoice";
 import type { SequenceSummary } from "@/sequences/sequences";
 import type { ResolvedValue } from "@/values/values";
 
@@ -67,7 +68,10 @@ export function approvalPlan(
     );
   }
 
-  if (sequence?.erasesDisk === true && (machine.eligibleDiskCount ?? 0) > 1) {
+  const severalDisks = (machine.eligibleDiskCount ?? 0) > 1;
+  const diskChoice = sequence?.diskChoice ?? "AtMachine";
+
+  if (sequence?.erasesDisk === true && severalDisks && diskChoice === "AtMachine") {
     return withoutRun(
       t`${rule} chooses ${name}, but the machine has more than one disk. Sign in at it to choose one. Approving authorizes ${label} without running anything.`,
     );
@@ -91,7 +95,7 @@ export function approvalPlan(
     sequence === undefined
       ? ""
       : sequence.erasesDisk
-        ? ` ${t`All data on its disk is erased.`}`
+        ? ` ${erasedText(severalDisks ? diskChoice : "AtMachine")}`
         : ` ${t`Its disk is not erased.`}`;
 
   return {
@@ -102,4 +106,16 @@ export function approvalPlan(
     inputs: webInputs(resolution.inputs),
     defaults: resolution.inputDefaults ?? [],
   };
+}
+
+// Which disk an approved run erases. On a machine with several, the disk choice picks it.
+function erasedText(diskChoice: DiskChoice): string {
+  switch (diskChoice) {
+    case "Smallest":
+      return t`All data on its smallest disk is erased.`;
+    case "Largest":
+      return t`All data on its largest disk is erased.`;
+    default:
+      return t`All data on its disk is erased.`;
+  }
 }

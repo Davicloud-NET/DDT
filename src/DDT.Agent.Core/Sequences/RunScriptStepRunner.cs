@@ -30,6 +30,9 @@ public sealed class RunScriptStepRunner(
     // The device of the disk the raw disk image was written to, such as /dev/nvme0n1, once it is written.
     public const string Disk = "DDT_DISK";
 
+    // The number of the disk the run erases. Only until the agent starts again, because numbers can change then.
+    public const string DiskNumber = "DDT_DISK_NUMBER";
+
     // DDT_SHARE_1 is where the script finds its first share, when the system gave the share a place of its own.
     public const string SharePrefix = "DDT_SHARE_";
 
@@ -219,6 +222,11 @@ public sealed class RunScriptStepRunner(
         if (context.Phase == SequencePhase.WindowsPE && session.Volumes is { } volumes)
         {
             environment["DDT_WINDOWS"] = volumes.Windows;
+        }
+
+        if (session.Disk is { } chosen)
+        {
+            environment[DiskNumber] = chosen.Number.ToString(CultureInfo.InvariantCulture);
         }
 
         // A script after the image changes what is on the disk, so it has to know which one it is.

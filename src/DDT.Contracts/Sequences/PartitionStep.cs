@@ -13,9 +13,19 @@ public sealed record PartitionStep : SequenceStep
 
     public int RecoveryPartitionMegabytes { get; init; } = 1024;
 
+    // Version 9 unless AtMachine. Left out of the JSON while AtMachine.
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+    public DiskChoice DiskChoice { get; init; }
+
     [JsonIgnore]
     public override SequencePhase? RequiredPhase => SequencePhase.WindowsPE;
 
     [JsonIgnore]
     public override bool ErasesDisk => true;
+
+    [JsonIgnore]
+    public override DiskChoice DiskRule => DiskChoice;
+
+    [JsonIgnore]
+    public override int MinimumVersion => DiskChoice == DiskChoice.AtMachine ? 1 : 9;
 }

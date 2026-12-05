@@ -10,14 +10,17 @@ import type { FlowEdit, NodePatch } from "./flowEdits";
 import { findNode } from "./flowTree";
 import { replaceNode, withSteps } from "./treeChanges";
 
-// The version 3 members a node may get even though it doesn't have them yet.
+// The members a node may get even though it doesn't have them yet: those of version 3, and the disk choice.
 function optionalMembers(node: SequenceStep): string[] {
-  return [
-    "when",
-    "shares",
-    ...(node.kind === "runScript" ? ["runAs"] : node.kind === "joinDomain" ? ["account"] : []),
-  ];
+  return ["when", "shares", ...(kindMembers[node.kind] ?? [])];
 }
+
+const kindMembers: Partial<Record<SequenceStep["kind"], readonly string[]>> = {
+  runScript: ["runAs"],
+  joinDomain: ["account"],
+  partition: ["diskChoice"],
+  writeRawImage: ["diskChoice"],
+};
 
 const bodyFields: ReadonlySet<string> = new Set(["steps", "then", "else"]);
 

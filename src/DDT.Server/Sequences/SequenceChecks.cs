@@ -80,6 +80,10 @@ public static class SequenceChecks
         return SequenceTree.Nodes(definition).Any(step => step.ErasesDisk);
     }
 
+    // Whether a person has to pick the disk on a machine with several. A disk choice lets the agent pick it.
+    public static bool ChoosesDiskAtMachine(SequenceDefinition definition) =>
+        Erases(definition) && SequenceTree.DiskRule(definition) == DiskChoice.AtMachine;
+
     // The phase of each top-level step, as a step list shows them. NodePhases covers every node of the tree.
     public static IReadOnlyList<SequencePhase> Phases(SequenceDefinition definition)
     {

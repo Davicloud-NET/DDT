@@ -26,4 +26,6 @@ public sealed record SequenceSummary(
     SequenceKind Kind = SequenceKind.Windows,
     bool ContinuesInLinux = false,
     // The sequence version an agent has to run to be handed a run of it. Zero from a server that does not say.
-    int Version = 0);
+    int Version = 0,
+    // How a run picks the disk it erases. Anything but AtMachine lets the web start it on a machine with several.
+    DiskChoice DiskChoice = DiskChoice.AtMachine);

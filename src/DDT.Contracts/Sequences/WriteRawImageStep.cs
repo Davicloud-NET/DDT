@@ -11,6 +11,10 @@ public sealed record WriteRawImageStep : SequenceStep
 {
     public required Guid ImageId { get; init; }
 
+    // Version 9 unless AtMachine. Left out of the JSON while AtMachine.
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+    public DiskChoice DiskChoice { get; init; }
+
     [JsonIgnore]
     public override SequencePhase? RequiredPhase => SequencePhase.LinuxBoot;
 
@@ -18,5 +22,8 @@ public sealed record WriteRawImageStep : SequenceStep
     public override bool ErasesDisk => true;
 
     [JsonIgnore]
-    public override int MinimumVersion => 4;
+    public override DiskChoice DiskRule => DiskChoice;
+
+    [JsonIgnore]
+    public override int MinimumVersion => DiskChoice == DiskChoice.AtMachine ? 4 : 9;
 }

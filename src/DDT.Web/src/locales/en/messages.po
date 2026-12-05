@@ -2509,6 +2509,14 @@ msgstr "All changes saved at {time}"
 msgid "All data on its disk is erased."
 msgstr "All data on its disk is erased."
 
+#: src/machines/approval.ts
+msgid "All data on its largest disk is erased."
+msgstr "All data on its largest disk is erased."
+
+#: src/machines/approval.ts
+msgid "All data on its smallest disk is erased."
+msgstr "All data on its smallest disk is erased."
+
 #: src/users/directory/DirectoryCheckResult.tsx
 msgid "All groups"
 msgstr "All groups"
@@ -3472,6 +3480,10 @@ msgctxt "sequence.applicationsChoose"
 msgid "Choose applications or bundles, or a value that names them."
 msgstr "Choose applications or bundles, or a value that names them."
 
+#: src/sequences/steps/DiskChoiceSetting.tsx
+msgid "Choose at the machine"
+msgstr "Choose at the machine"
+
 #: src/lib/serverMessages.ts
 msgctxt "sequence.scriptInterpreter"
 msgid "Choose cmd, PowerShell or the shell."
@@ -4197,6 +4209,10 @@ msgstr "Discard the upload of {file}?"
 msgid "Discard upload"
 msgstr "Discard upload"
 
+#: src/sequences/steps/DiskChoiceSetting.tsx
+msgid "Disk"
+msgstr "Disk"
+
 #: src/images/ImageUploadPanel.tsx
 msgid "Disk images: raw, gzip, zstd, xz or qcow2. Convert VHDX, VMDK or VDI to raw with qemu-img first."
 msgstr "Disk images: raw, gzip, zstd, xz or qcow2. Convert VHDX, VMDK or VDI to raw with qemu-img first."
@@ -4838,6 +4854,11 @@ msgstr "Every machine goes along Then."
 #: src/accounts/AccountsPage.tsx
 msgid "Every operator can obtain an account a sequence uses by running that sequence."
 msgstr "Every operator can obtain an account a sequence uses by running that sequence."
+
+#: src/lib/serverMessages.ts
+msgctxt "sequence.diskChoiceDiffers"
+msgid "Every step that erases the disk needs the same disk choice, because the run picks the disk before it starts."
+msgstr "Every step that erases the disk needs the same disk choice, because the run picks the disk before it starts."
 
 #: src/machines/assign/AssignBlockers.tsx
 msgid "Every task sequence has problems, so none can run."
@@ -11034,6 +11055,10 @@ msgstr "The key is set <0/>."
 msgid "The language of Windows PE"
 msgstr "The language of Windows PE"
 
+#: src/sequences/steps/DiskChoiceSetting.tsx
+msgid "The largest disk"
+msgstr "The largest disk"
+
 #: src/sequences/steps/WriteRawImageFields.tsx
 msgid "The library has no raw disk images yet. Upload a distribution's cloud image under <0>OS images</0>."
 msgstr "The library has no raw disk images yet. Upload a distribution's cloud image under <0>OS images</0>."
@@ -11670,6 +11695,10 @@ msgstr "The sign-in at the identity provider did not finish. Try again."
 msgid "The single sign-on settings could not be loaded."
 msgstr "The single sign-on settings could not be loaded."
 
+#: src/sequences/steps/DiskChoiceSetting.tsx
+msgid "The smallest disk"
+msgstr "The smallest disk"
+
 #: src/about/AboutPage.tsx
 msgid "The software by others that DDT contains, and its licences"
 msgstr "The software by others that DDT contains, and its licences"
@@ -12016,6 +12045,11 @@ msgid "This deployment has no steps to show."
 msgstr "This deployment has no steps to show."
 
 #: src/lib/serverMessages.ts
+msgctxt "sequence.diskChoiceUnknown"
+msgid "This disk choice is unknown."
+msgstr "This disk choice is unknown."
+
+#: src/lib/serverMessages.ts
 msgctxt "sequence.featureRepeated"
 msgid "This feature is listed twice."
 msgstr "This feature is listed twice."
@@ -12094,6 +12128,14 @@ msgstr "This machine did not start Windows PE after restarting. Check that it st
 #: src/machines/assign/AssignConsequences.tsx
 msgid "This machine has more than one disk. Sign in at it and choose the disk there."
 msgstr "This machine has more than one disk. Sign in at it and choose the disk there."
+
+#: src/machines/assign/AssignConsequences.tsx
+msgid "This machine has more than one disk. The run erases the largest."
+msgstr "This machine has more than one disk. The run erases the largest."
+
+#: src/machines/assign/AssignConsequences.tsx
+msgid "This machine has more than one disk. The run erases the smallest."
+msgstr "This machine has more than one disk. The run erases the smallest."
 
 #: src/lib/serverMessages.ts
 msgctxt "deployment.nothingToEnd"
@@ -13250,6 +13292,10 @@ msgstr "With Secure Boot on, the machine's firmware has to trust {cas}."
 #: src/boot/LinuxSecureBootLine.tsx
 msgid "With Secure Boot on, the machine's firmware has to trust one of {cas}."
 msgstr "With Secure Boot on, the machine's firmware has to trust one of {cas}."
+
+#: src/sequences/steps/DiskChoiceSetting.tsx
+msgid "With several disks of the chosen size, the run stops before it erases anything."
+msgstr "With several disks of the chosen size, the run stops before it erases anything."
 
 #: src/sequences/builder/nodeDetail.ts
 msgid "With the join account of the deployment defaults"

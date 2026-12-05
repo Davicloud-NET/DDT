@@ -103,6 +103,7 @@ public sealed class SequenceCatalog(DdtDbContext database, DdtSettings settings,
             SequenceChecks.RawImage(definition, references)?.SignedUnder,
             SequenceKinds.Of(definition),
             SequenceChecks.ContinuesInLinux(analysis.NodePhases),
-            definition.Version);
+            definition.Version,
+            SequenceTree.DiskRule(definition));
     }
 }

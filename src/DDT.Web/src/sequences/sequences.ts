@@ -9,6 +9,7 @@ import type { ServerArguments } from "@/lib/serverText";
 import type { ImageBootCapability } from "@/images/images";
 
 import type { ApplicationReference, InputDeclaration, VariableDeclaration } from "./declarations";
+import type { DiskChoice } from "./diskChoice";
 import type { ConditionNode, StepCondition } from "./sequenceConditions";
 import type {
   BitLockerStep,
@@ -62,6 +63,7 @@ export interface PartitionStep extends StepBase {
   kind: "partition";
   systemPartitionMegabytes: number;
   recoveryPartitionMegabytes: number;
+  diskChoice?: DiskChoice;
 }
 
 export interface ApplyImageStep extends StepBase {
@@ -128,6 +130,7 @@ export interface RebootStep extends StepBase {
 export interface WriteRawImageStep extends StepBase {
   kind: "writeRawImage";
   imageId: string;
+  diskChoice?: DiskChoice;
 }
 
 // The seed files may use placeholders such as {{ComputerName}}. networkConfig is left out when null.
@@ -278,11 +281,13 @@ export interface SequenceSummary {
   continuesInLinux: boolean;
   // The sequence version an agent has to run to be handed a run of it. An older server leaves it out or sends 0.
   version?: number;
+  // Anything but AtMachine lets a run start on a machine with several disks. An older server leaves it out.
+  diskChoice?: DiskChoice;
 }
 
 // SequenceDefinition.CurrentVersion: the highest version this page knows, and the one it writes. The server stores
 // each sequence with the lowest version it needs.
-export const SEQUENCE_VERSION = 8;
+export const SEQUENCE_VERSION = 9;
 
 // Every problem keeps the sequence from running. Warnings don't.
 export interface SequenceProblem {

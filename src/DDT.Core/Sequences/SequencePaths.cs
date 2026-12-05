@@ -39,7 +39,11 @@ internal sealed class SequencePaths
 
         // A sequence either installs Windows or writes a raw disk image. The raw image step may be anywhere in it.
         _kind = SequenceKinds.Of(definition);
-        _rules = new StepRules(names, _kind, SequenceTree.Nodes(definition).Any(node => node.RequiredPhase == SequencePhase.Linux));
+        _rules = new StepRules(
+            names,
+            _kind,
+            SequenceTree.Nodes(definition).Any(node => node.RequiredPhase == SequencePhase.Linux),
+            SequenceTree.DiskRule(definition));
     }
 
     public void Walk(IReadOnlyList<SequenceStep?> steps) => Series(steps, PathState.Start, 0, inRepeat: false);

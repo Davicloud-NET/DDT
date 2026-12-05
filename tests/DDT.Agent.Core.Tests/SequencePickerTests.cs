@@ -116,6 +116,38 @@ public sealed class SequencePickerTests
     }
 
     [Fact]
+    public async Task LetsTheDiskChoicePickTheDiskAndNamesItBeforeErase()
+    {
+        (SequencePicker picker, ScriptedSignInPrompt prompt, StringWriter console) = Create(
+            [s_install with { DiskChoice = DiskChoice.Smallest }],
+            [FakeDeploymentTools.Disk(0), FakeDeploymentTools.Disk(2, sizeBytes: 128L * 1024 * 1024 * 1024)],
+            "1",
+            "ERASE");
+
+        AgentRunRequest? request = await AnswerAllAsync(picker);
+
+        Assert.Equal(new AgentRunRequest(s_install.Id, 2, null), request);
+        Assert.Equal(["Sequence number", "Type ERASE to continue"], prompt.Labels);
+        Assert.Contains(Lines(console), line => line.Contains("All data on disk 2 (Test disk 2, 128 GB", StringComparison.Ordinal));
+    }
+
+    [Fact]
+    public async Task AsksForTheDiskWhenTheDiskChoiceTies()
+    {
+        (SequencePicker picker, ScriptedSignInPrompt prompt, _) = Create(
+            [s_install with { DiskChoice = DiskChoice.Smallest }],
+            [FakeDeploymentTools.Disk(0), FakeDeploymentTools.Disk(2)],
+            "1",
+            "2",
+            "ERASE");
+
+        AgentRunRequest? request = await AnswerAllAsync(picker);
+
+        Assert.Equal(new AgentRunRequest(s_install.Id, 2, null), request);
+        Assert.Equal(["Sequence number", "Disk number", "Type ERASE to continue"], prompt.Labels);
+    }
+
+    [Fact]
     public async Task AsksForTheDiskWhenThereAreSeveral()
     {
         (SequencePicker picker, ScriptedSignInPrompt prompt, StringWriter console) = Create(

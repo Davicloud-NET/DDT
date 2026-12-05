@@ -353,6 +353,8 @@
   "sequence.conditionYesNo": "Enter true or false.",
   "sequence.conditionsMissing": "The conditions are missing.",
   "sequence.declarationEmpty": "The declaration is empty.",
+  "sequence.diskChoiceDiffers": "Every step that erases the disk needs the same disk choice, because the run picks the disk before it starts.",
+  "sequence.diskChoiceUnknown": "This disk choice is unknown.",
   "sequence.driversBeforeImage": "Drivers can be added only after the image is applied.",
   "sequence.emptyContainerWarning": "{kind, select, if {This IF has no steps in Then or Else} repeat {This repeat has no steps} other {This group has no steps}}, so it does nothing.",
   "sequence.exitCodeMeansBoth": "An exit code cannot mean both success and a restart: {codes}.",

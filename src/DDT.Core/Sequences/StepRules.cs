@@ -8,8 +8,8 @@ using DDT.Contracts.Sequences;
 namespace DDT.Core.Sequences;
 
 // The rules for each node of a sequence. SequencePaths checks them when it reaches the node. goesOnInLinux says that
-// some step runs in the installed Linux, where only the seed can take the agent.
-internal sealed class StepRules(SequenceNames names, SequenceKind kind, bool goesOnInLinux)
+// some step runs in the installed Linux, where only the seed can take the agent. diskRule is the first erasing node's.
+internal sealed class StepRules(SequenceNames names, SequenceKind kind, bool goesOnInLinux, DiskChoice diskRule)
 {
     // Before Partition, the run's state only exists in memory, so a restart in the boot phase would lose the run. The
     // Linux boot environment keeps it in memory throughout, and has no partition to unpack a package on.
@@ -91,7 +91,26 @@ internal sealed class StepRules(SequenceNames names, SequenceKind kind, bool goe
             problems.Add("shares", ServerMessages.SequenceSharesNotInLinuxBoot.With());
         }
 
+        CheckDiskRule(step, problems);
         CheckKind(step, place, problems);
+    }
+
+    // The run picks one disk before it starts, so every path has to agree on how.
+    private void CheckDiskRule(SequenceStep step, StepProblems problems)
+    {
+        if (!step.ErasesDisk)
+        {
+            return;
+        }
+
+        if (!Enum.IsDefined(step.DiskRule))
+        {
+            problems.Add("diskChoice", ServerMessages.SequenceDiskChoiceUnknown.With());
+        }
+        else if (step.DiskRule != diskRule)
+        {
+            problems.Add("diskChoice", ServerMessages.SequenceDiskChoiceDiffers.With());
+        }
     }
 
     // After a container, its paths decide whether a restart is safe. Some may still be in the boot phase without a

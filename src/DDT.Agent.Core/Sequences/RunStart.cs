@@ -4,6 +4,7 @@
 
 using DDT.Agent.Consoles;
 using DDT.Agent.Deployment;
+using DDT.ConsoleProtocol;
 using DDT.Contracts.Agents;
 using DDT.Contracts.Deployments;
 using DDT.Contracts.Sequences;
@@ -117,7 +118,7 @@ internal sealed class RunStart(
     {
         string message = LogText.OneLine(exception);
         log.Error(run.Resumed is null ? $"The run cannot start: {message}" : $"The run cannot go on: {message}");
-        status?.RunFailed(message);
+        status?.RunFailed(message, exception is DiskChoiceException ? ConsoleRemedy.ChooseDisk : null);
         AgentRunReport report = run.Heartbeat.Snapshot(DeploymentState.Failed, message);
 
         if (run.Resumed is { } resumed)

@@ -114,6 +114,21 @@ public sealed class SequenceWireFormatTests
             StepTypeInfo(context)));
     }
 
+    // Left out while AtMachine, so older documents read and write as before.
+    [Fact]
+    public void WritesADiskChoiceOnlyWhenItIsNotAtMachine()
+    {
+        PartitionStep partition = new() { Id = s_id, Name = "Partition", DiskChoice = DiskChoice.Smallest };
+
+        AssertWritesAndReads(
+            partition,
+            $$"""{"kind":"partition","systemPartitionMegabytes":300,"recoveryPartitionMegabytes":1024,"diskChoice":"Smallest","id":"{{Id}}","name":"Partition","conditions":[],"continueOnError":false,"rebootAfter":false}""",
+            AgentJsonContext.Default.SequenceStep);
+        Assert.Equal(9, partition.MinimumVersion);
+        Assert.Equal(1, (partition with { DiskChoice = DiskChoice.AtMachine }).MinimumVersion);
+        Assert.Equal(9, new WriteRawImageStep { Id = s_id, Name = "Write", ImageId = s_other, DiskChoice = DiskChoice.Largest }.MinimumVersion);
+    }
+
     [Fact]
     public void WritesADefinitionWithItsVersionAndSteps()
     {

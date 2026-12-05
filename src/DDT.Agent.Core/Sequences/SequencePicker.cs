@@ -213,7 +213,7 @@ public sealed class SequencePicker(IMachineConsole console, AgentLog log, AgentE
         }
 
         _sequence = sequence;
-        _disk = _sequence.ErasesDisk && _disks.Count == 1 ? _disks[0] : null;
+        _disk = _sequence.ErasesDisk ? DiskRules.Only(_sequence.DiskChoice, _disks) : null;
 
         return Ask(_sequence.ErasesDisk && _disk is null ? PickerQuestion.Disk : AfterDisk());
     }

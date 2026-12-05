@@ -151,6 +151,10 @@ msgstr "Tasksequenz wählen"
 msgid "Choose the disk"
 msgstr "Datenträger wählen"
 
+#: Texts/Say.cs
+msgid "Choose the task sequence here again, then the disk."
+msgstr "Wählen Sie die Tasksequenz hier noch einmal, dann den Datenträger."
+
 #: ViewModels/WaitingViewModel.cs
 msgid "Choosing"
 msgstr "Wird gewählt"

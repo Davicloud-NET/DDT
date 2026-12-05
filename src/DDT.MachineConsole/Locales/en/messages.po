@@ -151,6 +151,10 @@ msgstr "Choose a task sequence"
 msgid "Choose the disk"
 msgstr "Choose the disk"
 
+#: Texts/Say.cs
+msgid "Choose the task sequence here again, then the disk."
+msgstr "Choose the task sequence here again, then the disk."
+
 #: ViewModels/WaitingViewModel.cs
 msgid "Choosing"
 msgstr "Choosing"

@@ -38,6 +38,7 @@ public static class Say
     public static string Remedy(Localizer l, ConsoleRemedy remedy) => remedy switch
     {
         ConsoleRemedy.RunAgain => l.T("Run it again: choose the task sequence here, or assign it on the Machines page."),
+        ConsoleRemedy.ChooseDisk => l.T("Choose the task sequence here again, then the disk."),
         _ => l.T("Restart the machine from the network to start over."),
     };
 

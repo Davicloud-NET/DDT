@@ -91,13 +91,7 @@ export function AssignConsequences({
       ) : null}
       {sequence !== null && sequence.warningCount > 0 ? <p>{warningsText(sequence)}</p> : null}
       <p className="type-small text-muted">{hardwareText(machine)}</p>
-      {erases && severalDisks ? (
-        <Notice tone="fail">
-          <Trans>
-            This machine has more than one disk. Sign in at it and choose the disk there.
-          </Trans>
-        </Notice>
-      ) : null}
+      {erases && severalDisks ? <SeveralDisks sequence={sequence} /> : null}
       {erases && machine.eligibleDiskCount === 0 ? (
         <Notice tone="fail">
           <Trans>The machine reported no disk DDT can install on, so the run will fail.</Trans>
@@ -111,4 +105,30 @@ export function AssignConsequences({
       ) : null}
     </div>
   );
+}
+
+// A disk choice picks one of several disks. Without one, someone has to choose at the machine.
+function SeveralDisks({ sequence }: { sequence: SequenceSummary | null }) {
+  switch (sequence?.diskChoice ?? "AtMachine") {
+    case "Smallest":
+      return (
+        <p>
+          <Trans>This machine has more than one disk. The run erases the smallest.</Trans>
+        </p>
+      );
+    case "Largest":
+      return (
+        <p>
+          <Trans>This machine has more than one disk. The run erases the largest.</Trans>
+        </p>
+      );
+    default:
+      return (
+        <Notice tone="fail">
+          <Trans>
+            This machine has more than one disk. Sign in at it and choose the disk there.
+          </Trans>
+        </Notice>
+      );
+  }
 }

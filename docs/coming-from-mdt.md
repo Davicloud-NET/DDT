@@ -154,6 +154,10 @@ Steps go on a wire. An **If** splits it, say on the model or on how much memory 
 themselves are on the left, and most of their names you know already. A run carries on from
 Windows PE into the installed Windows, restarts included, the way you are used to.
 
+On a machine with more than one disk, someone picks the disk at the machine. Set **Disk** on the
+Partition step to *The smallest disk* or *The largest disk*, and the run picks it by itself, the
+way `OSDDiskIndex` did. If two disks have that size, the run stops before it erases anything.
+
 Two things in that picture are worth a second look. The red badge next to the name is the editor
 checking the sequence while you draw it, so it complains before a machine does. And if you miss the
 tree, **Outline** at the top right shows the same sequence as a list.

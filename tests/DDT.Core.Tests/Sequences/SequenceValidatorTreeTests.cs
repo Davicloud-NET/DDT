@@ -90,6 +90,25 @@ public sealed class SequenceValidatorTreeTests
         Assert.Empty(Validate(If([Partition()], [Partition()]), Reboot()));
     }
 
+    // The run picks its disk before it knows the path, so every path has to pick it the same way.
+    [Fact]
+    public void RefusesBranchesThatPickTheDiskDifferently()
+    {
+        PartitionStep smallest = Partition() with { DiskChoice = DiskChoice.Smallest };
+        PartitionStep atMachine = Partition();
+
+        AssertOnly(Validate(If([smallest], [atMachine]), Reboot()), atMachine, "diskChoice", "sequence.diskChoiceDiffers");
+        Assert.Empty(Validate(If([smallest], [Partition() with { DiskChoice = DiskChoice.Smallest }]), Reboot()));
+    }
+
+    [Fact]
+    public void RefusesAnUnknownDiskChoice()
+    {
+        PartitionStep unknown = Partition() with { DiskChoice = (DiskChoice)7 };
+
+        AssertOnly(Validate(unknown), unknown, "diskChoice", "sequence.diskChoiceUnknown");
+    }
+
     [Fact]
     public void RefusesTwoImagesOnOnePath()
     {

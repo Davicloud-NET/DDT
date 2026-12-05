@@ -12,6 +12,7 @@ using DDT.Server.LinuxBoot;
 using DDT.Server.Machines;
 using DDT.Server.Security;
 using DDT.Server.Settings;
+using DDT.Server.Updates;
 
 namespace DDT.Host.Startup;
 
@@ -21,7 +22,7 @@ public static class DdtConfigurationCheck
 {
     // Listed by hand, because binding DdtOptions with ErrorOnUnknownConfiguration would refuse every section.
     private static readonly string[] s_rootKeys =
-        ["Roles", "StorePath", "Database", "RequireHttps", "Https", "ImportFolders", "Deployment", "Machines", "Ldap", "Oidc", "ForwardedHeaders", "Pxe", "Agent", "LinuxBoot"];
+        ["Roles", "StorePath", "Database", "RequireHttps", "Https", "ImportFolders", "Deployment", "Machines", "Ldap", "Oidc", "ForwardedHeaders", "Pxe", "Agent", "LinuxBoot", "Updates"];
 
     public static void Validate(IConfiguration configuration, DdtOptions options, IReadOnlySet<DeploymentRole> roles)
     {
@@ -97,6 +98,7 @@ public static class DdtConfigurationCheck
         _ = Read(configuration, OidcOptions.SectionName, problems, (section, binder) => section.Get<OidcOptions>(binder) ?? new());
         _ = Read(configuration, DeploymentOptions.SectionName, problems, (section, binder) => section.Get<DeploymentOptions>(binder) ?? new());
         _ = Read(configuration, MachineOptions.SectionName, problems, (section, binder) => section.Get<MachineOptions>(binder) ?? new());
+        _ = Read(configuration, UpdateOptions.SectionName, problems, (section, binder) => section.Get<UpdateOptions>(binder) ?? new());
         _ = Read(
             configuration,
             DdtForwardedHeadersOptions.SectionName,

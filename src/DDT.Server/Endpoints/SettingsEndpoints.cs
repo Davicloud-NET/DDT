@@ -42,6 +42,7 @@ public static class SettingsEndpoints
         MapSection(group, SettingsApi.Proxies);
         MapSection(group, SettingsApi.Pxe);
         MapSection(group, SettingsApi.Logging);
+        MapSection(group, SettingsApi.Updates);
 
         // The certificate section is read with the certificate it describes, GET /api/settings/certificate.
         MapSection(group, SettingsApi.Certificate, "/certificate/names", read: false);

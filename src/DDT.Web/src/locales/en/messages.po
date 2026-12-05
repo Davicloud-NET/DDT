@@ -5272,6 +5272,31 @@ msgstr "German"
 msgid "German (Switzerland)"
 msgstr "German (Switzerland)"
 
+#: src/lib/serverMessages.ts
+msgctxt "updates.gitHubFailed"
+msgid "GitHub answered with an error ({status})."
+msgstr "GitHub answered with an error ({status})."
+
+#: src/lib/serverMessages.ts
+msgctxt "updates.noNetwork"
+msgid "GitHub could not be reached."
+msgstr "GitHub could not be reached."
+
+#: src/lib/serverMessages.ts
+msgctxt "updates.timeout"
+msgid "GitHub did not answer in time."
+msgstr "GitHub did not answer in time."
+
+#: src/lib/serverMessages.ts
+msgctxt "updates.rateLimited"
+msgid "GitHub turned the check down for now. Too many requests came from this address."
+msgstr "GitHub turned the check down for now. Too many requests came from this address."
+
+#: src/lib/serverMessages.ts
+msgctxt "updates.badAnswer"
+msgid "GitHub's answer could not be read."
+msgstr "GitHub's answer could not be read."
+
 #: src/users/ConfirmUserAction.tsx
 msgid "Give {name} a new password?"
 msgstr "Give {name} a new password?"
@@ -12187,6 +12212,11 @@ msgid "This server saves no settings"
 msgstr "This server saves no settings"
 
 #: src/lib/serverMessages.ts
+msgctxt "updates.fromSource"
+msgid "This server was built from source, so it does not check for updates."
+msgstr "This server was built from source, so it does not check for updates."
+
+#: src/lib/serverMessages.ts
 msgctxt "sequence.restartLimitWindowsOnly"
 msgid "This step can go on after a restart only in Windows."
 msgstr "This step can go on after a restart only in Windows."
@@ -12514,6 +12544,11 @@ msgstr "Unwrap {name}"
 #: src/packages/windowsPackageView.ts
 msgid "Update"
 msgstr "Update"
+
+#: src/lib/serverMessages.ts
+msgctxt "updates.checkOff"
+msgid "Update checks are switched off in the Updates settings."
+msgstr "Update checks are switched off in the Updates settings."
 
 #: src/packages/windowsPackageView.ts
 msgid "Updates and features"

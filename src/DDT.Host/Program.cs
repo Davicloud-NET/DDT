@@ -4,6 +4,7 @@
 
 using DDT.Contracts;
 using DDT.Contracts.Agents;
+using DDT.Contracts.Server;
 using DDT.Host.Helper;
 using DDT.Host.Logging;
 using DDT.Host.Startup;
@@ -24,6 +25,7 @@ using DDT.Server.Records;
 using DDT.Server.Security;
 using DDT.Server.Sequences;
 using DDT.Server.Settings;
+using DDT.Server.Updates;
 using Microsoft.Extensions.Hosting.WindowsServices;
 using Microsoft.Extensions.Logging.EventLog;
 
@@ -163,6 +165,12 @@ builder.Services.AddDdtSequences();
 builder.Services.AddDdtApplications();
 builder.Services.AddDdtRecords();
 builder.Services.AddDdtAutopilot();
+
+// The MSI installs a service, and the container image sets DDT_INSTALL. Anything else runs from source.
+InstallKind installKind = service ? InstallKind.Msi
+    : string.Equals(Environment.GetEnvironmentVariable("DDT_INSTALL"), "container", StringComparison.OrdinalIgnoreCase) ? InstallKind.Container
+    : InstallKind.Source;
+builder.Services.AddDdtUpdates(installKind);
 
 builder.Services.AddSingleton(AboutCatalog.Load(HostVersion.Informational, Path.Combine(AppContext.BaseDirectory, "legal")));
 

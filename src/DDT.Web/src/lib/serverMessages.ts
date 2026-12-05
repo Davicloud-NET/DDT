@@ -2669,6 +2669,34 @@ export const serverMessages: Readonly<Record<string, MessageDescriptor>> = {
     context: "uefiCa.name",
     message: "{cas, select, ca2011 {Microsoft's third-party UEFI CA 2011} ca2023 {Microsoft's third-party UEFI CA 2023} both {Microsoft's third-party UEFI CAs 2011 and 2023} other {Microsoft's third-party UEFI CA}}",
   }),
+  "updates.badAnswer": msg({
+    context: "updates.badAnswer",
+    message: "GitHub's answer could not be read.",
+  }),
+  "updates.checkOff": msg({
+    context: "updates.checkOff",
+    message: "Update checks are switched off in the Updates settings.",
+  }),
+  "updates.fromSource": msg({
+    context: "updates.fromSource",
+    message: "This server was built from source, so it does not check for updates.",
+  }),
+  "updates.gitHubFailed": msg({
+    context: "updates.gitHubFailed",
+    message: "GitHub answered with an error ({status}).",
+  }),
+  "updates.noNetwork": msg({
+    context: "updates.noNetwork",
+    message: "GitHub could not be reached.",
+  }),
+  "updates.rateLimited": msg({
+    context: "updates.rateLimited",
+    message: "GitHub turned the check down for now. Too many requests came from this address.",
+  }),
+  "updates.timeout": msg({
+    context: "updates.timeout",
+    message: "GitHub did not answer in time.",
+  }),
   "upload.beingChecked": msg({
     context: "upload.beingChecked",
     message: "This upload is being checked or written to. Ask again in a few seconds.",

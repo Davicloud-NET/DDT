@@ -29,6 +29,7 @@ public sealed class DdtConfigurationCheckTests
     [InlineData("DDT:Pxe:BootTargets:X64Uefi:BootFiel", "x64/bootmgfw.efi")]
     [InlineData("DDT:Agent:BinaryPth", "/srv/ddt-agent.exe")]
     [InlineData("DDT:LinuxBoot:Pth", "/srv/linux-boot")]
+    [InlineData("DDT:Updates:Chek", "false")]
     public void AMisspelledKeyStopsTheServer(string key, string value)
     {
         using SettingsApplication application = new((key, value));

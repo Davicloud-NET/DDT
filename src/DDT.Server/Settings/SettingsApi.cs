@@ -11,6 +11,7 @@ using DDT.Server.Deployments;
 using DDT.Server.Ldap;
 using DDT.Server.Machines;
 using DDT.Server.Security;
+using DDT.Server.Updates;
 
 namespace DDT.Server.Settings;
 
@@ -215,6 +216,11 @@ public static class SettingsApi
                 .Select(level => KeyValuePair.Create(level.Key.Trim(), level.Value?.Trim() ?? string.Empty))),
         });
 
+    public static SettingsSectionApi<UpdateSettings> Updates { get; } = new(
+        SettingsDefinitions.Updates,
+        options => options is UpdateOptions updates ? new UpdateSettings(updates.Check, updates.PreReleases) : throw Unexpected(options),
+        values => new UpdateOptions { Check = values.Check, PreReleases = values.PreReleases });
+
     public static SettingsSectionApi<CertificateSettings> Certificate { get; } = new(
         SettingsDefinitions.Certificate,
         options => options is HttpsOptions https
@@ -222,7 +228,7 @@ public static class SettingsApi
             : throw Unexpected(options),
         values => new HttpsOptions { SubjectAlternativeNames = Join(values.SubjectAlternativeNames) });
 
-    public static IReadOnlyList<SettingsSectionApi> All { get; } = [Deployment, Machines, Autopilot, Ldap, Oidc, Proxies, Pxe, Logging, Certificate];
+    public static IReadOnlyList<SettingsSectionApi> All { get; } = [Deployment, Machines, Autopilot, Ldap, Oidc, Proxies, Pxe, Logging, Updates, Certificate];
 
     public static SettingsSectionApi? Find(string name) => All.FirstOrDefault(api => api.Name == name);
 

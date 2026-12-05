@@ -182,6 +182,9 @@ export function summaryOf(view: SequenceView, previous?: SequenceSummary): Seque
     problemCount: view.problems.length,
     warningCount: view.warnings.length,
     erasesDisk: nodes.some((step) => step.kind === "partition" || step.kind === "writeRawImage"),
+    diskChoice:
+      nodes.find((step) => step.kind === "partition" || step.kind === "writeRawImage")
+        ?.diskChoice ?? "AtMachine",
     needsComputerName: nodes.some(
       (step) =>
         step.kind === "joinDomain" ||

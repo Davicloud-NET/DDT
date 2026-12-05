@@ -87,11 +87,13 @@ const inputKinds = {
 } satisfies Record<InputKind, true>;
 const inputAsks = { Both: true, Web: true, Machine: true } satisfies Record<InputAsk, true>;
 
-// The version 3 members the server leaves out while they're unset, on every kind and on some kinds.
+// The members the server leaves out while they're unset, on every kind and on some kinds.
 const optionalOnEvery = ["when", "shares"];
 const optionalOn: Partial<Record<string, readonly string[]>> = {
   runScript: ["runAs"],
   joinDomain: ["account"],
+  partition: ["diskChoice"],
+  writeRawImage: ["diskChoice"],
 };
 
 function optionalMembers(kind: string): string[] {
@@ -143,7 +145,7 @@ describe("the sequence mirror", () => {
     expect(Object.keys(everyNode).sort()).toEqual(["inputs", "steps", "variables", "version"]);
     // The server stores a sequence with the lowest version it needs: 1 for Windows alone, 3 for a tree, 4 with a raw
     // disk image, 5 with a step in the installed Linux, 6 with applications, 7 with roles and features and 8 with
-    // Windows packages, Autopilot or BitLocker.
+    // Windows packages, Autopilot or BitLocker, and 9 with a disk choice.
     expect(fixture.definition.version).toBe(1);
     expect(everyStep.version).toBe(5);
     expect(everyNode.version).toBe(SEQUENCE_VERSION);
@@ -160,9 +162,13 @@ describe("the sequence mirror", () => {
         inputs: (everyNode.inputs ?? []).filter((input) => input.kind === "Applications"),
       }),
     ).toBe(6);
+    const atMachine = everyNode.steps.map((step) =>
+      step.kind === "partition" ? { ...step, diskChoice: "AtMachine" as const } : step,
+    );
+    expect(requiredVersion({ steps: atMachine })).toBe(8);
     expect(
       requiredVersion({
-        steps: everyNode.steps.filter(
+        steps: atMachine.filter(
           (step) =>
             step.kind !== "servicePackages" &&
             step.kind !== "registerAutopilot" &&

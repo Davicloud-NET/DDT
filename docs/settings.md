@@ -499,7 +499,7 @@ These constants could join a section later. They are not in M6.5 scope.
 | -TftpBlockSize, -TftpWindowSize | the BCD (Build-BootImage.ps1:215-216) | No: the boot manager reads them before any DDT code runs. The server-side caps apply (TftpMaxWindowSize on the page). |
 | startnet.cmd, scratch space, BCD layout, amd64 | Build-BootImage.ps1:212-233,350-373 | No, and nothing there needs steering. |
 | Agent constants: heartbeat, HTTP timeouts, retries, download, stall and give-up timeouts, log queue | ddt-agent.exe | Changed by publishing a new agent, with no new boot image. If one ever needs tuning, send it additively in AgentNextResult (AgentNextResult.cs:10-19). The contracts are frozen (AgentRelease.cs:7). |
-| Disk eligibility, partition sizes, free space rule | ddt-agent.exe (DiskEligibility.cs:9-31, DiskpartScript.cs:10-21, SequenceRunner.cs:59-60,457-490) | Partly: since M5 the partition sizes are fields of the Partition the disk step, which the server sends. Disk eligibility and the free space rule stay in the agent. |
+| Disk eligibility, partition sizes, free space rule | ddt-agent.exe (DiskEligibility.cs:9-31, DiskpartScript.cs:10-21, SequenceRunner.cs:59-60,457-490) | Partly: since M5 the partition sizes are fields of the Partition the disk step, which the server sends, and since sequence version 9 so is the disk choice. Disk eligibility and the free space rule stay in the agent. |
 | PollAfterSeconds | a server constant (MachineRegistrar.cs:28) | Already sent in every response. |
 
 **The agent.json of the installed Linux.** Since M8 a Linux run that goes on in the installed

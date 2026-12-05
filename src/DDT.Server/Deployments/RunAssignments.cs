@@ -54,9 +54,9 @@ public sealed class RunAssignments(
             return DeploymentDecision.Conflict(problem);
         }
 
-        // Nobody at the machine can say which disk to erase. A machine too old to report its disks is let through, and
-        // its agent refuses the run itself if it finds more than one.
-        if (SequenceChecks.Erases(checkedSequence.Definition) && machine.EligibleDiskCount > 1)
+        // Nobody at the machine can say which disk to erase, unless the sequence's disk choice does. A machine too old
+        // to report its disks is let through, and its agent refuses the run itself if it finds more than one.
+        if (SequenceChecks.ChoosesDiskAtMachine(checkedSequence.Definition) && machine.EligibleDiskCount > 1)
         {
             return DeploymentDecision.Conflict(ServerMessages.DeploymentErasesOneOfManyDisks.With("sequence", sequence.Name));
         }
@@ -104,7 +104,7 @@ public sealed class RunAssignments(
             return DeploymentDecision.Conflict(problem);
         }
 
-        if (SequenceChecks.Erases(checkedSequence.Definition) && machine.EligibleDiskCount > 1)
+        if (SequenceChecks.ChoosesDiskAtMachine(checkedSequence.Definition) && machine.EligibleDiskCount > 1)
         {
             return DeploymentDecision.Conflict(ServerMessages.DeploymentApproveThenChooseDisk.With("sequence", sequence.Name));
         }

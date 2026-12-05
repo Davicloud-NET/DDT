@@ -62,6 +62,10 @@ public abstract record SequenceStep
     [JsonIgnore]
     public virtual bool ErasesDisk => false;
 
+    // How an erasing step's disk is picked.
+    [JsonIgnore]
+    public virtual DiskChoice DiskRule => DiskChoice.AtMachine;
+
     // The lowest SequenceDefinition.Version whose agents can run this kind with these members.
     // SequenceTree.RequiredVersion covers what every kind has, such as When.
     [JsonIgnore]

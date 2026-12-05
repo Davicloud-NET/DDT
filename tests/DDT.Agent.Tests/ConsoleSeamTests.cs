@@ -332,6 +332,34 @@ public sealed class ConsoleSeamTests : IDisposable
         Assert.Equal(ConsoleStage.Restarting, states[^1].Stage);
     }
 
+    // Assigning the run again would tie again.
+    [Fact]
+    public async Task ADiskChoiceTieSaysToChooseTheDiskHere()
+    {
+        _tools.Disks.Add(FakeDeploymentTools.Disk(2, _tools.Disks[0].SizeBytes));
+        AgentRun run = TestRuns.Run(TestRuns.InstallWindows, _image);
+        run = run with
+        {
+            Sequence = run.Sequence with
+            {
+                Steps = [.. run.Sequence.Steps.Select(step => step is PartitionStep partition ? partition with { DiskChoice = DiskChoice.Smallest } : step)],
+            },
+        };
+        ScriptedMachineConsole console = new();
+        ScriptedAgentServer server = _image.Serve(new ScriptedAgentServer())
+            .OnRegister(_ => Approved())
+            .OnNext(_ => Next(MachineState.Approved, "session-1", "bob", run))
+            .OnRunReport(DeploymentState.Failed, _ => new AgentRunReportResult("session-f", "resume-f", null))
+            .OnNext(_ => Next(MachineState.Failed, "session-2", "bob", canPick: true))
+            .OnSequences(() => [s_install]);
+
+        await Loop(server, console).RunAsync(server.Stop.Token);
+
+        ConsoleState failed = console.States.First(state => state.Stage == ConsoleStage.Failed);
+        Assert.Equal(ConsoleRemedy.ChooseDisk, failed.Problem?.Remedy);
+        Assert.StartsWith("Disks 0 and 2 both have the smallest size", failed.Problem?.Reason, StringComparison.Ordinal);
+    }
+
     [Fact]
     public async Task ShowsAFailedRunUntilTheNextOneIsChosen()
     {

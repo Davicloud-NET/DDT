@@ -212,4 +212,13 @@ describe("approvalPlan", () => {
     );
     expect(plan?.confirmLabel).toBe("Approve without a sequence");
   });
+
+  it("runs a sequence with a disk choice on a machine with several disks", () => {
+    const plan = approvalPlan({ ...machine, eligibleDiskCount: 2 }, chosen, [
+      { ...installWindows, erasesDisk: true, diskChoice: "Smallest" },
+    ]);
+
+    expect(plan?.expectedSequenceId).toBe(installWindows.id);
+    expect(plan?.consequence).toContain("All data on its smallest disk is erased.");
+  });
 });

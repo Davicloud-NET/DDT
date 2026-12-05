@@ -172,7 +172,9 @@ network in a row that the server answered by sending the machine back to its dis
 it on the machine's page, with the server's limit of five as `MAX_NETWORK_DETOURS`, and it goes with the installed
 Linux's next call. The machine's summary also carries `sequenceVersion`, the newest sequence version its agent runs,
 and a sequence's summary its `version`, from which `startNotice` in `machines/bootEnvironment.ts` tells in the assign
-dialog and the approval that a run will wait for a newer agent.
+dialog and the approval that a run will wait for a newer agent. A sequence's summary also has its `diskChoice`. With
+Smallest or Largest, the assign dialog and the approval run it on a machine with several disks, which they refuse
+otherwise.
 
 ## Windows packages, recovery keys and Autopilot
 

@@ -56,6 +56,7 @@ public sealed class LinuxPhaseLoopTests : IDisposable
         Assert.Equal(Path.Combine(_linux.RunDirectory, "scripts"), options.WorkingDirectory);
         Assert.Equal(("Linux", "/usr/sbin:/usr/bin", "/root"), (options.Environment?["DDT_PHASE"], options.Environment?["PATH"], options.Environment?["HOME"]));
         Assert.False(options.Environment?.ContainsKey(RunScriptStepRunner.Disk));
+        Assert.False(options.Environment?.ContainsKey(RunScriptStepRunner.DiskNumber));
 
         Assert.All(server.RunReports, report => Assert.Equal(SequencePhase.Linux, report.Phase));
         Assert.Equal(DeploymentState.Done, server.RunReports[^1].State);

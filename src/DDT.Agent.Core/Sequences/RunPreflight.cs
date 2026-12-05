@@ -36,7 +36,8 @@ internal sealed class RunPreflight(
         CheckPlatform(inventory.Steps, afterDiskChoice: true);
 
         await CheckFilesAsync(session, inventory, cancellationToken).ConfigureAwait(false);
-        log.Information(session.Disk is { } chosen ? $"Running {run.SequenceName} on {chosen.Describe()}." : $"Running {run.SequenceName}.");
+        string picked = run.DiskNumber is null ? DiskRules.Note(SequenceTree.DiskRule(run.Sequence)) : "";
+        log.Information(session.Disk is { } chosen ? $"Running {run.SequenceName} on {chosen.Describe()}{picked}." : $"Running {run.SequenceName}.");
     }
 
     // A seed step that runs whatever happens needs every value it uses. The run has them once its inputs are answered,

@@ -6,6 +6,7 @@ import { Trans } from "@lingui/react/macro";
 
 import { NumberSetting } from "../fields/NumberSetting";
 import type { PartitionStep } from "../sequences";
+import { DiskChoiceSetting } from "./DiskChoiceSetting";
 import type { KindFieldsProps } from "./kindFields";
 
 export function PartitionFields({ step, findings, onChange }: KindFieldsProps<PartitionStep>) {
@@ -14,6 +15,7 @@ export function PartitionFields({ step, findings, onChange }: KindFieldsProps<Pa
       <p className="text-ink-2 sm:col-span-2">
         <Trans>Erases the whole disk.</Trans>
       </p>
+      <DiskChoiceSetting value={step.diskChoice} findings={findings} onChange={onChange} />
       <NumberSetting
         label={<Trans>System partition in MB</Trans>}
         field="systemPartitionMegabytes"

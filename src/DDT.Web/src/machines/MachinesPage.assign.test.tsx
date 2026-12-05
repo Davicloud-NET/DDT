@@ -481,6 +481,24 @@ describe("MachinesPage", () => {
       expect(assignKey(dialog)).toBeDisabled();
     });
 
+    it("assigns a sequence whose disk choice picks one of several disks", async () => {
+      await open(
+        [machineSummary({ eligibleDiskCount: 2 })],
+        assigning({
+          "GET /api/sequences": { body: [sequenceSummary({ diskChoice: "Smallest" })] },
+        }),
+      );
+
+      const dialog = await openAssign();
+
+      expect(
+        await within(dialog).findByText(
+          "This machine has more than one disk. The run erases the smallest.",
+        ),
+      ).toBeInTheDocument();
+      await assignable(dialog);
+    });
+
     it("assigns a sequence that erases no disk to a machine with more than one", async () => {
       await open(
         [machineSummary({ eligibleDiskCount: 2 })],

@@ -4,6 +4,7 @@
 
 using System.Text.Json.Serialization;
 using DDT.Contracts.Images;
+using DDT.Contracts.Sequences;
 
 namespace DDT.Contracts.Agents;
 
@@ -30,4 +31,6 @@ public sealed record AgentSequenceChoice(
     [property: JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)] string? ComputerName = null,
     // The boot environment that starts the sequence. A machine in the other one restarts into it before anything is
     // asked. Null from a server that predates the Linux boot environment.
-    [property: JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)] AgentEnvironment? Environment = null);
+    [property: JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)] AgentEnvironment? Environment = null,
+    // How the run picks the disk it erases. AtMachine from a server that predates disk rules.
+    [property: JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)] DiskChoice DiskChoice = DiskChoice.AtMachine);

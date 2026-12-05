@@ -209,7 +209,7 @@ public sealed class LinuxRunTests : IDisposable
         Assert.StartsWith("Install Linux cannot run: The Linux boot environment has no partition to unpack a package on", packageServer.RunReports[^1].Error, StringComparison.Ordinal);
     }
 
-    // The agent says version 8, so the server hands it such a run, and the boot environment asks for the hand-over at
+    // The agent says version 9, so the server hands it such a run, and the boot environment asks for the hand-over at
     // the first step in the installed Linux.
     [Fact]
     public async Task TakesARunWithStepsInTheInstalledLinuxAndHandsItOverAfterTheSeed()
@@ -218,7 +218,7 @@ public sealed class LinuxRunTests : IDisposable
 
         (RunResult result, ScriptedAgentServer server, _) = await RunAsync(Run(steps: [s_write, s_seed, installed]));
 
-        Assert.Equal(8, SupportedSequences.Version);
+        Assert.Equal(9, SupportedSequences.Version);
         Assert.Equal(RunOutcome.Restarting, result.Outcome);
         Assert.Equal(["list", "clean 0", "hand over", "reboot"], _tools.Calls);
         Assert.Empty(_toolRunner.Calls);
@@ -343,6 +343,7 @@ public sealed class LinuxRunTests : IDisposable
         Assert.Equal(new RunResult(RunOutcome.Finished), result);
         Assert.False(_toolRunner.Options[0].Environment?.ContainsKey(RunScriptStepRunner.Disk));
         Assert.Equal("/dev/nvme0n1", _toolRunner.Options[1].Environment?[RunScriptStepRunner.Disk]);
+        Assert.All(_toolRunner.Options, options => Assert.Equal("0", options.Environment?[RunScriptStepRunner.DiskNumber]));
         Assert.All(_toolRunner.Options, options => Assert.Equal(("/usr/bin", "LinuxBoot"), (options.Environment?["PATH"], options.Environment?["DDT_PHASE"])));
     }
 

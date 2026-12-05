@@ -185,8 +185,8 @@ public sealed class SequenceFixtureTests
         Assert.Equal(Enum.GetValues<InputKind>(), inputKinds);
         Assert.Equal(Enum.GetValues<InputAsk>(), asks);
 
-        // Service packages needs version 8, and a sequence that installs Windows nothing of versions 4 and 5.
-        Assert.Equal(8, definition.Version);
+        // The disk choice needs version 9, and a sequence that installs Windows nothing of versions 4 and 5.
+        Assert.Equal(9, definition.Version);
         Assert.Empty(SequenceValidator.Analyse(definition).Problems);
 
         await MatchFixtureAsync("every-node.sequence.json", definition, "the nodes built here");
@@ -241,7 +241,7 @@ public sealed class SequenceFixtureTests
 
     private static List<SequenceStep> EveryNode(RepeatStep repeat) =>
     [
-        new PartitionStep { Id = StepId(0), Name = "Partition" },
+        new PartitionStep { Id = StepId(0), Name = "Partition", DiskChoice = DiskChoice.Smallest },
         new PreprovisionBitLockerStep { Id = StepId(17), Name = "Pre-provision BitLocker", IfUnavailable = BitLockerUnavailable.Fail },
         new ApplyImageStep { Id = StepId(1), Name = "Apply", ImageId = s_imageId },
         new InjectDriversStep

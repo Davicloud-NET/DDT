@@ -196,7 +196,8 @@ export function sameSlot(a: Slot, b: Slot): boolean {
 // The server's SequenceTree.RequiredVersion: the lowest agent version that runs the definition as written. It's 3 for
 // tree parts (containers, Set variable, Pause, when, shares, runAs, a join's account, variables, inputs, operators after
 // Contains) and for condition names an older agent reads as false, 4 for Linux, 5 for the installed Linux, 6 for
-// installing applications, 7 for roles, features and Windows Update and 8 for Windows packages, Autopilot and BitLocker.
+// installing applications, 7 for roles, features, Windows Update and first logon, 8 for Windows packages, Autopilot and
+// BitLocker, and 9 for a disk choice.
 export function requiredVersion(definition: {
   steps: readonly SequenceStep[];
   variables?: readonly VariableDeclaration[] | null;
@@ -226,6 +227,12 @@ export function requiredVersion(definition: {
 
 function minimumVersion(node: SequenceStep): number {
   switch (node.kind) {
+    case "partition":
+      return (node.diskChoice ?? "AtMachine") === "AtMachine" ? 1 : 9;
+    case "writeRawImage":
+      return (node.diskChoice ?? "AtMachine") === "AtMachine" ? 4 : 9;
+    case "writeUnattend":
+      return node.firstLogonCommands.length > 0 || node.autoLogon !== "None" ? 7 : 1;
     case "servicePackages":
     case "registerAutopilot":
     case "preprovisionBitLocker":
@@ -236,7 +243,6 @@ function minimumVersion(node: SequenceStep): number {
       return 7;
     case "installApplications":
       return 6;
-    case "writeRawImage":
     case "writeCloudInitSeed":
       return 4;
     case "group":

@@ -79,8 +79,21 @@ public sealed class RunScriptStepRunnerTests
                 ["DDT_PHASE"] = "WindowsPE",
                 ["DDT_RUN_ID"] = WindowsStepRunnerFixture.RunId.ToString("D"),
                 ["DDT_STEP_ID"] = s_cmd.Id.ToString("D"),
+                ["DDT_DISK_NUMBER"] = "0",
             },
             options.Environment);
+    }
+
+    // A script before Partition can check the disk the run is about to erase.
+    [Fact]
+    public async Task TellsAScriptTheNumberOfTheDiskTheRunErases()
+    {
+        using WindowsStepRunnerFixture run = new([s_cmd]);
+        run.Session.Disk = FakeDeploymentTools.Disk(2);
+
+        await run.RunScript.RunAsync(s_cmd, run.Context(), TestContext.Current.CancellationToken);
+
+        Assert.Equal("2", Assert.Single(run.ToolRunner.Options).Environment?[RunScriptStepRunner.DiskNumber]);
     }
 
     [Fact]

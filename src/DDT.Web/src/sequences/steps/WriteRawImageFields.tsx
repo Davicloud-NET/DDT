@@ -12,6 +12,7 @@ import { ChoiceSetting } from "../fields/ChoiceSetting";
 import type { Choice } from "../fields/fieldBase";
 import type { WriteRawImageStep } from "../sequences";
 import { EMPTY_ID } from "../steps";
+import { DiskChoiceSetting } from "./DiskChoiceSetting";
 import { rawImageChoice, secureBootWarning } from "./imageChoices";
 import type { KindFieldsProps } from "./kindFields";
 
@@ -59,6 +60,7 @@ export function WriteRawImageFields({
           onChange({ imageId });
         }}
       />
+      <DiskChoiceSetting value={step.diskChoice} findings={findings} onChange={onChange} />
       {warning !== null && chosen !== undefined ? (
         <Notice tone="attention" className="sm:col-span-2">
           {warning}

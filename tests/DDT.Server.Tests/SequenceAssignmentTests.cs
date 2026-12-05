@@ -277,6 +277,28 @@ public sealed class SequenceAssignmentTests(DdtApplication application) : IClass
         Assert.Null((await application.MachineAsync(machine.Id)).AssignedName);
     }
 
+    // The agent picks the disk by the rule, so nobody has to be at the machine.
+    [Fact]
+    public async Task AssignsASequenceWithADiskChoiceToAMachineWithSeveralDisks()
+    {
+        SignedInClient administrator = await application.AdministratorAsync();
+        using DeployingMachine twoDisks = await DeployingMachine.ApprovedAsync(
+            application,
+            administrator,
+            [DeployingMachine.Disk(0), DeployingMachine.Disk(1, "Samsung SSD 990 PRO")]);
+        SequenceDefinition minimal = SequenceRequests.Minimal((await ImageAsync()).Id);
+        SequenceView smallest = await SequenceAsync(minimal with
+        {
+            Steps = [.. minimal.Steps.Select(step => step is PartitionStep partition ? partition with { DiskChoice = DiskChoice.Smallest } : step)],
+        });
+
+        (await AssignAsync(twoDisks.Id, smallest.Id)).EnsureSuccessStatusCode();
+
+        AgentRun handed = Assert.IsType<AgentRun>((await twoDisks.NextAsync()).Run);
+        Assert.Null(handed.DiskNumber);
+        Assert.Equal(DiskChoice.Smallest, SequenceTree.DiskRule(handed.Sequence));
+    }
+
     [Fact]
     public async Task RefusesARejectedOrRunningMachine()
     {

@@ -18,7 +18,7 @@ internal sealed class RunDiskChoice(IDisks machineDisks, IRawDisks? rawDisks)
     {
         AgentRun run = session.Run;
         IReadOnlyList<LocalDisk> disks = await machineDisks.ListDisksAsync(cancellationToken).ConfigureAwait(false);
-        LocalDisk disk = Select(run.DiskNumber, confirmedDisk, disks, session.Environment);
+        LocalDisk disk = Select(run.DiskNumber, confirmedDisk, disks, session.Environment, SequenceTree.DiskRule(run.Sequence));
         IReadOnlyList<SequenceStep> steps = inventory.Steps;
         IReadOnlyList<AgentRunImage> rawImages = inventory.RawImages;
 
@@ -49,8 +49,13 @@ internal sealed class RunDiskChoice(IDisks machineDisks, IRawDisks? rawDisks)
     }
 
     // Disk numbers can change when the machine starts again. So a disk chosen at the machine only counts while it's the
-    // exact disk confirmed in this process.
-    private static LocalDisk Select(int? diskNumber, LocalDisk? confirmedDisk, IReadOnlyList<LocalDisk> disks, AgentEnvironment environment)
+    // exact disk confirmed in this process. Without one, the sequence's disk choice picks.
+    private static LocalDisk Select(
+        int? diskNumber,
+        LocalDisk? confirmedDisk,
+        IReadOnlyList<LocalDisk> disks,
+        AgentEnvironment environment,
+        DiskChoice rule)
     {
         if (diskNumber is { } number)
         {
@@ -75,11 +80,16 @@ internal sealed class RunDiskChoice(IDisks machineDisks, IRawDisks? rawDisks)
             return disk;
         }
 
-        return disks.Count switch
+        if (disks.Count == 0)
         {
-            0 => throw new DeploymentStepException(EnvironmentTexts.NoDisk(environment)),
-            1 => disks[0],
-            _ => throw new DeploymentStepException(SequenceRunner.SeveralDisksMessage),
+            throw new DeploymentStepException(EnvironmentTexts.NoDisk(environment));
+        }
+
+        return DiskRules.Candidates(rule, disks) switch
+        {
+            [var only] => only,
+            var tied when rule != DiskChoice.AtMachine => throw new DiskChoiceException(DiskRules.TieMessage(rule, tied)),
+            _ => throw new DiskChoiceException(SequenceRunner.SeveralDisksMessage),
         };
     }
 }

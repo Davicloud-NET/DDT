@@ -26,7 +26,7 @@ export interface Findings {
 // The fields each kind of node shows, besides name, the flags, its conditions and its shares. A problem with another
 // field, or none, is shown for the whole node.
 const kindFields: Record<StepKind, readonly string[]> = {
-  partition: ["systemPartitionMegabytes", "recoveryPartitionMegabytes"],
+  partition: ["systemPartitionMegabytes", "recoveryPartitionMegabytes", "diskChoice"],
   applyImage: ["imageId"],
   injectDrivers: ["requireMatch"],
   writeUnattend: [
@@ -54,7 +54,7 @@ const kindFields: Record<StepKind, readonly string[]> = {
     "runAs",
   ],
   reboot: [],
-  writeRawImage: ["imageId"],
+  writeRawImage: ["imageId", "diskChoice"],
   writeCloudInitSeed: ["metaData", "userData", "networkConfig"],
   setVariable: ["variable", "value"],
   pause: ["message", "continueAfterMinutes"],

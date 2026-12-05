@@ -30,6 +30,8 @@ public sealed class SequenceRunnerPreflightTests : SequenceRunnerTestBase
         "no PowerShell",
         "no disk",
         "several disks",
+        "disk choice tie",
+        "picked disk too small",
         "chosen before the agent started",
         "chosen disk gone",
         "another disk under the chosen number",
@@ -53,6 +55,20 @@ public sealed class SequenceRunnerPreflightTests : SequenceRunnerTestBase
         Assert.Equal(DeploymentState.Failed, report.State);
         Assert.StartsWith(arranged.Expected, report.Error, StringComparison.Ordinal);
         Assert.DoesNotContain(_tools.Calls, call => call.StartsWith("partition", StringComparison.Ordinal));
+    }
+
+    [Theory]
+    [InlineData(DiskChoice.Smallest, "partition 1")]
+    [InlineData(DiskChoice.Largest, "partition 0")]
+    public async Task ADiskChoicePicksTheDiskWithoutAPerson(DiskChoice choice, string partition)
+    {
+        _tools.Disks[0] = FakeDeploymentTools.Disk(0, sizeBytes: 4 * LargeRunBytes);
+        _tools.Disks.Add(FakeDeploymentTools.Disk(1, sizeBytes: 2 * LargeRunBytes));
+
+        await RunAsync(new ScriptedAgentServer().ServeFile(_image.Sha256, _image.Content), WithDiskChoice(InstallWindows(), choice));
+
+        Assert.Contains(partition, _tools.Calls);
+        Assert.DoesNotContain(_tools.Calls, call => call.StartsWith("partition", StringComparison.Ordinal) && call != partition);
     }
 
     [Fact]
@@ -119,6 +135,14 @@ public sealed class SequenceRunnerPreflightTests : SequenceRunnerTestBase
         };
     }
 
+    private static AgentRun WithDiskChoice(AgentRun run, DiskChoice choice) => run with
+    {
+        Sequence = run.Sequence with
+        {
+            Steps = [.. run.Sequence.Steps.Select(step => step is PartitionStep partition ? partition with { DiskChoice = choice } : step)],
+        },
+    };
+
     private AgentRun LargeRun() => InstallWindows() with
     {
         Images = [_image.RunImage with { SizeBytes = 4608L * 1024 * 1024, InstalledBytes = 20L * 1024 * 1024 * 1024 }],
@@ -174,6 +198,16 @@ public sealed class SequenceRunnerPreflightTests : SequenceRunnerTestBase
                 _tools.Disks.Add(FakeDeploymentTools.Disk(1));
 
                 return new(InstallWindows(), SequenceRunner.SeveralDisksMessage);
+            case "disk choice tie":
+                _tools.Disks.Add(FakeDeploymentTools.Disk(1));
+
+                return new(WithDiskChoice(InstallWindows(), DiskChoice.Smallest), "Disks 0 and 1 both have the smallest size");
+            case "picked disk too small":
+                // The larger disk would hold the run, but it may be a data volume, so the rule never moves on to it.
+                _tools.Disks[0] = FakeDeploymentTools.Disk(0, sizeBytes: LargeRunBytes - 1);
+                _tools.Disks.Add(FakeDeploymentTools.Disk(1, sizeBytes: 4 * LargeRunBytes));
+
+                return new(WithDiskChoice(LargeRun(), DiskChoice.Smallest), "Disk 0 holds 30 GB, but Install Windows needs 30 GB");
             case "chosen before the agent started":
                 return new(InstallWindows(diskNumber: 0), "Disk 0 was chosen before the agent started again, and disk numbers can change when a machine restarts");
             case "chosen disk gone":

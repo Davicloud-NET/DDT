@@ -53,6 +53,7 @@ export function useAssignForm(machine: MachineSummary, onClose: () => void) {
     machine.assignedName === null &&
     choice.valuesName === null;
   const severalDisks = machine.eligibleDiskCount !== null && machine.eligibleDiskCount > 1;
+  const chosenAtMachine = (sequence?.diskChoice ?? "AtMachine") === "AtMachine";
   const serverNameProblem =
     assign.error instanceof ApiError
       ? (assign.error.problem?.errors?.computerName?.[0] ?? null)
@@ -106,7 +107,7 @@ export function useAssignForm(machine: MachineSummary, onClose: () => void) {
     // Without the settings the dialog cannot say what the assignment does, so it does not offer it.
     canSubmit:
       sequence !== null &&
-      !(erases && severalDisks) &&
+      !(erases && severalDisks && chosenAtMachine) &&
       !(risk?.required === true && !allowed) &&
       !assign.isPending &&
       options.data !== undefined &&

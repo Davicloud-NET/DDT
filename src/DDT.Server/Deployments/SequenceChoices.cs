@@ -141,7 +141,8 @@ public sealed class SequenceChoices(
             SequenceChecks.RawImage(definition, references)?.BootCapability,
             SequenceChecks.RawImage(definition, references)?.SignedUnder,
             inputs.Length == 0 ? null : inputs,
-            needsName && RunValues.NamesMachine(preview) ? preview.Effective[MachineVariableNames.ComputerName] : null);
+            needsName && RunValues.NamesMachine(preview) ? preview.Effective[MachineVariableNames.ComputerName] : null,
+            DiskChoice: SequenceTree.DiskRule(definition));
     }
 
     private static Guid? Suggested(Listing listing, TaskSequence? pending, SequenceResolution resolution)

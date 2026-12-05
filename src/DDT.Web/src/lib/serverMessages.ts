@@ -1425,6 +1425,14 @@ export const serverMessages: Readonly<Record<string, MessageDescriptor>> = {
     context: "sequence.declarationEmpty",
     message: "The declaration is empty.",
   }),
+  "sequence.diskChoiceDiffers": msg({
+    context: "sequence.diskChoiceDiffers",
+    message: "Every step that erases the disk needs the same disk choice, because the run picks the disk before it starts.",
+  }),
+  "sequence.diskChoiceUnknown": msg({
+    context: "sequence.diskChoiceUnknown",
+    message: "This disk choice is unknown.",
+  }),
   "sequence.driversBeforeImage": msg({
     context: "sequence.driversBeforeImage",
     message: "Drivers can be added only after the image is applied.",

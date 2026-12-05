@@ -22,6 +22,10 @@ public static class SequenceTree
     public static IReadOnlyList<SequenceStep> Leaves(SequenceDefinition definition) =>
         [.. Walk(definition).Select(position => position.Step).Where(node => !node.IsContainer)];
 
+    // How the run picks the disk it erases. The validator makes every erasing node agree, so the first one decides.
+    public static DiskChoice DiskRule(SequenceDefinition definition) =>
+        Walk(definition).Select(position => position.Step).FirstOrDefault(node => node.ErasesDisk)?.DiskRule ?? DiskChoice.AtMachine;
+
     public static IReadOnlyDictionary<Guid, NodePosition> Index(SequenceDefinition definition)
     {
         Dictionary<Guid, NodePosition> index = [];

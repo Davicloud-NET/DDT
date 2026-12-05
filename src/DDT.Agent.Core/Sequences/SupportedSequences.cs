@@ -8,6 +8,6 @@ namespace DDT.Agent.Sequences;
 public static class SupportedSequences
 {
     // Version 8 adds Service packages and Pre-provision BitLocker, which run in Windows PE, Register with Autopilot and
-    // Enable BitLocker.
-    public const int Version = 8;
+    // Enable BitLocker. Version 9 adds the disk choice on the erasing steps.
+    public const int Version = 9;
 }

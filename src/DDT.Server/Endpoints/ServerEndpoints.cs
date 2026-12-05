@@ -35,6 +35,8 @@ public static class ServerEndpoints
         group.MapGet("/logs", GetLogs).RequireAuthorization(DdtPolicies.Administrator);
         group.MapGet("/logs/{name}", GetLog).RequireAuthorization(DdtPolicies.Administrator);
 
+        group.MapServerUpdateEndpoints();
+
         return group;
     }
 

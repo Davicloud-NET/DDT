@@ -123,4 +123,8 @@ public static class LiveEvents
 
     // Carries an ApplicationBundlesRemovedEvent.
     public const string ApplicationBundlesRemoved = "applicationBundlesRemoved";
+
+    // Carries the UpdateView, the same as GET /api/server/update returns, when a check or the updates settings changed
+    // it. Goes to administrators.
+    public const string UpdateChanged = "updateChanged";
 }

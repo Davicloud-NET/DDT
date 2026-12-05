@@ -12,6 +12,8 @@ using DDT.Server.Authentication;
 using DDT.Server.Autopilot;
 using DDT.Server.Data;
 using DDT.Server.Images;
+using DDT.Server.Tests.Updates;
+using DDT.Server.Updates;
 using Microsoft.AspNetCore.Hosting;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc.Testing;
@@ -35,6 +37,8 @@ public class DdtApplication : WebApplicationFactory<Program>
 
     public FakeAutopilotDirectory Autopilot { get; } = new();
 
+    public FakeReleaseFeed Releases { get; } = new();
+
     public string StorePath { get; } = Path.Combine(Path.GetTempPath(), "ddt-server-tests-" + Guid.NewGuid().ToString("N"));
 
     protected override void ConfigureWebHost(IWebHostBuilder builder)
@@ -49,10 +53,11 @@ public class DdtApplication : WebApplicationFactory<Program>
         builder.UseSetting("ConnectionStrings:ddtdb", string.Empty);
         // Inserted first, so the address is set before any other startup filter's middleware runs, like a connection's.
         builder.ConfigureServices(services => services.Insert(0, ServiceDescriptor.Transient<IStartupFilter, TestRemoteAddress>()));
-        // No test reaches Microsoft, and a test runs the uploader's pass itself.
+        // No test reaches Microsoft or GitHub, and a test runs the uploader's pass itself.
         builder.ConfigureTestServices(services =>
         {
             services.AddSingleton<IAutopilotDirectory>(Autopilot);
+            services.AddSingleton<IReleaseFeed>(Releases);
             foreach (ServiceDescriptor loop in services.Where(descriptor => descriptor.ImplementationType == typeof(AutopilotUploadLoop)).ToList())
             {
                 services.Remove(loop);

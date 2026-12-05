@@ -185,6 +185,21 @@ when the release notes say that Windows PE changed, and the Boot image page says
 is nothing to build. A server that has a boot image keeps starting machines without a run in
 Windows PE after the upgrade (section 4.9).
 
+Updates:
+
+- **The check.** Once a day, and 2 minutes after a start, the server asks GitHub's API for DDT's
+  newest release. It sends `User-Agent: DDT/<version>` and GitHub's ETag, nothing else. A server
+  built from source never checks.
+- **The API.** `GET /api/server/update` shows a newer release, and `POST /api/server/update/check`
+  checks now, at most once a minute.
+- **Switching it off.** The Updates settings, or `DDT__Updates__Check=false`.
+  `DDT__Updates__PreReleases=true` counts pre-releases.
+- **Before a migration** the server copies a SQLite database to `<store>/backups` and keeps the last
+  three. `DDT.Host restore <file>` puts one back while the server is stopped.
+- **Going back.** An older build refuses a database that a newer one changed, and names the backups.
+- **A failed MSI upgrade** leaves the version before installed, also when the new server doesn't
+  come up.
+
 Removing DDT keeps `%ProgramData%\DDT` unless the removal is asked to delete it: the store holds the
 root key, and a new root means building every boot image again. What setup fetched from Microsoft
 stays as well, as programs of their own in Apps and features.
@@ -490,7 +505,8 @@ Done, with (a):
   the three lacks a migration for a model change.
 - **SQLite.** The file is `ddt.db` in the store, migrated at start. EF Core creates it with the
   write-ahead log, and a writer waits up to 30 seconds for another. `DDT.Host backup <file>` copies
-  it with `VACUUM INTO` next to the running server. A file from the last build before the
+  it with `VACUUM INTO` next to the running server, and `DDT.Host restore <file>` puts a copy back
+  while the server is stopped. A file from the last build before the
   migrations, `ddt-dev.db` with that build's fingerprint, is renamed and goes on with what it holds;
   one from an older build is refused, as before.
 - **PostgreSQL.** The twelve migrations became one, which creates the same tables. A database at

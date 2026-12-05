@@ -8,6 +8,7 @@ using DDT.Server.Authentication;
 using DDT.Server.Autopilot;
 using DDT.Server.Deployments;
 using DDT.Server.Ldap;
+using DDT.Server.Updates;
 using Microsoft.AspNetCore.Builder;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.Logging;
@@ -37,6 +38,8 @@ public sealed class SettingsSnapshot
     public IReadOnlyList<SettingProblem> DeploymentProblems => this[SettingsSectionNames.Deployment].Problems;
 
     public MachinePolicy Machines => _inForce.Machines;
+
+    public UpdateOptions Updates => (UpdateOptions)this[SettingsSectionNames.Updates].Options;
 
     // Empty while the section has problems, so nothing is uploaded.
     public AutopilotOptions Autopilot => _inForce.Autopilot;

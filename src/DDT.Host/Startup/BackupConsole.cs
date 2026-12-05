@@ -2,9 +2,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // Part of DDT, the Davicloud Deployment Toolkit. Additional terms under GPL section 7 apply, see NOTICE.
 
-using DDT.Server.Configuration;
 using DDT.Server.Data;
-using Microsoft.Data.Sqlite;
 
 namespace DDT.Host.Startup;
 
@@ -29,10 +27,8 @@ public static class BackupConsole
             return 2;
         }
 
-        configuration ??= Configuration();
-        DdtOptions options = configuration.GetSection(DdtOptions.SectionName).Get<DdtOptions>() ?? new DdtOptions();
-        DatabaseProvider provider = DatabaseProviders.Choose(options.Database, configuration.GetConnectionString(DatabaseProviders.ConnectionStringName));
-        string file = DatabaseProviders.SqliteFileIn(options.StorePath);
+        (DatabaseProvider provider, string store) = ConsoleStore.Read(configuration);
+        string file = DatabaseProviders.SqliteFileIn(store);
 
         string? problem = provider != DatabaseProvider.Sqlite
             ? $"The database is on {provider}, which has backup tools of its own."
@@ -50,29 +46,10 @@ public static class BackupConsole
         }
 
         string copy = Path.GetFullPath(target);
-
-        using (SqliteConnection connection = new($"Data Source={file};Mode=ReadOnly;Pooling=False"))
-        {
-            connection.Open();
-
-            using SqliteCommand vacuum = connection.CreateCommand();
-            vacuum.CommandText = "VACUUM INTO $copy";
-            vacuum.Parameters.AddWithValue("$copy", copy);
-            vacuum.ExecuteNonQuery();
-        }
+        SqliteFiles.Snapshot(file, copy);
 
         output.WriteLine($"Copied the database to {copy}. The key ring in the store's keys folder decrypts its secrets: keep both.");
 
         return 0;
-    }
-
-    private static IConfiguration Configuration()
-    {
-        ConfigurationBuilder builder = new();
-        builder.AddJsonFile(Path.Combine(AppContext.BaseDirectory, "appsettings.json"), optional: true);
-        builder.AddEnvironmentVariables();
-        BootstrapFile.Add(builder, BootstrapFile.DefaultPath);
-
-        return builder.Build();
     }
 }

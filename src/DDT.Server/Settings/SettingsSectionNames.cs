@@ -16,6 +16,7 @@ public static class SettingsSectionNames
     public const string Proxies = "proxies";
     public const string Pxe = "pxe";
     public const string Logging = "logging";
+    public const string Updates = "updates";
     public const string Certificate = "certificate";
     public const string KeyRing = "keyring";
 }

@@ -13,6 +13,7 @@ using DDT.Contracts.Machines;
 using DDT.Contracts.Packages;
 using DDT.Contracts.Rules;
 using DDT.Contracts.Sequences;
+using DDT.Contracts.Server;
 using DDT.Contracts.Settings;
 using DDT.Contracts.Tokens;
 using DDT.Contracts.Users;
@@ -295,6 +296,13 @@ public sealed partial class LiveNotifier(
         ArgumentNullException.ThrowIfNull(view);
 
         _ = PushToAdministratorsAsync(LiveEvents.CertificateChanged, view);
+    }
+
+    public void UpdateChanged(UpdateView update)
+    {
+        ArgumentNullException.ThrowIfNull(update);
+
+        _ = PushToAdministratorsAsync(LiveEvents.UpdateChanged, update);
     }
 
     // Everyone who may read the Accounts page gets it. The view holds no password, only whether one is set.

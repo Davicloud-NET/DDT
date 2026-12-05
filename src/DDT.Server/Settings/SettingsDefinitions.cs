@@ -23,9 +23,11 @@ public static class SettingsDefinitions
 
     public static LoggingSettingsSection Logging { get; } = new();
 
+    public static UpdateSettingsSection Updates { get; } = new();
+
     public static CertificateSettingsSection Certificate { get; } = new();
 
-    public static IReadOnlyList<SettingsSectionDefinition> All { get; } = [Deployment, Machines, Autopilot, Ldap, Oidc, Proxies, Pxe, Logging, Certificate];
+    public static IReadOnlyList<SettingsSectionDefinition> All { get; } = [Deployment, Machines, Autopilot, Ldap, Oidc, Proxies, Pxe, Logging, Updates, Certificate];
 
     public static SettingsSectionDefinition? Find(string name) =>
         All.FirstOrDefault(definition => string.Equals(definition.Name, name, StringComparison.Ordinal));

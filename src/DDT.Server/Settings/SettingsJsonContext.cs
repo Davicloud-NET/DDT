@@ -11,6 +11,7 @@ using DDT.Server.Deployments;
 using DDT.Server.Ldap;
 using DDT.Server.Machines;
 using DDT.Server.Security;
+using DDT.Server.Updates;
 
 namespace DDT.Server.Settings;
 
@@ -24,6 +25,7 @@ namespace DDT.Server.Settings;
 [JsonSerializable(typeof(DdtForwardedHeadersOptions))]
 [JsonSerializable(typeof(PxeOptions))]
 [JsonSerializable(typeof(LoggingOptions))]
+[JsonSerializable(typeof(UpdateOptions))]
 [JsonSerializable(typeof(HttpsOptions))]
 [JsonSerializable(typeof(Dictionary<string, string>))]
 [JsonSerializable(typeof(List<string>))]

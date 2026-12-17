@@ -162,6 +162,27 @@ Two things in that picture are worth a second look. The red badge next to the na
 checking the sequence while you draw it, so it complains before a machine does. And if you miss the
 tree, **Outline** at the top right shows the same sequence as a list.
 
+## Scripts and task sequence variables
+
+MDT scripts talk to the task sequence through `Microsoft.SMS.TSEnvironment`. DDT has no COM
+object. A Run script step gets its values from its environment and hands new ones back in a file.
+
+**Reading.** Every variable reaches the script as `DDT_VAR_<Name>`: `%DDT_VAR_ComputerName%` in
+cmd, `$env:DDT_VAR_ComputerName` in PowerShell.
+
+**Writing.** Declare the variable in the sequence under *Variables* and tick **Steps may change
+it**. The script then writes `Name=Value` lines to the file `DDT_VARIABLES_OUT` names:
+
+```powershell
+$model = (Get-CimInstance Win32_ComputerSystem).Model
+Add-Content $env:DDT_VARIABLES_OUT "FirmwareUpdateRequired=$($model -like '*G8*')"
+Add-Content $env:DDT_VARIABLES_OUT "Site=Vienna"
+```
+
+Once the step succeeds, the run takes the values. Every step, If and Repeat after it sees them,
+and they stay with the run through restarts and on into the installed Windows. A name the sequence
+does not let steps change is left out, and the step's log says which.
+
 ## CustomSettings.ini
 
 This is the part to redo by hand, because DDT splits what MDT kept in one file.

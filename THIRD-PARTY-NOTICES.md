@@ -46,7 +46,7 @@ Contributors, with the same permission text.
 - ASP.NET Core: `Microsoft.AspNetCore.Authentication.OpenIdConnect` and
   `Microsoft.AspNetCore.Identity.EntityFrameworkCore`. The code by others in them is listed in
   [licenses/aspnetcore/THIRD-PARTY-NOTICES.TXT](licenses/aspnetcore/THIRD-PARTY-NOTICES.TXT),
-  the notices file both packages carry, taken from version 10.0.12.
+  the notices file both packages carry, taken from version 10.0.16.
 - .NET runtime libraries: `System.DirectoryServices.Protocols`,
   `System.Security.Cryptography.Pkcs`, `Microsoft.Bcl.Cryptography`,
   `Microsoft.Extensions.DependencyModel`, `Microsoft.Extensions.Hosting.WindowsServices` and
@@ -245,7 +245,7 @@ contains:
   Contributors, MIT, text in [licenses/dotnet/LICENSE.TXT](licenses/dotnet/LICENSE.TXT). The code
   by others in the runtime is listed in
   [licenses/dotnet/THIRD-PARTY-NOTICES.TXT](licenses/dotnet/THIRD-PARTY-NOTICES.TXT), the notices
-  file of runtime.win-x64.Microsoft.DotNet.ILCompiler 10.0.12, the version the agent is compiled
+  file of runtime.win-x64.Microsoft.DotNet.ILCompiler 10.0.16, the version the agent is compiled
   with.
 - Startup code from the Microsoft Visual C++ runtime, which the linker adds. It is Microsoft's and
   comes with the Visual C++ build tools the agent is published with.
@@ -316,15 +316,15 @@ for machines to take when theirs is another. Besides DDT's own code, from `DDT.A
   Contributors, MIT, text in [licenses/dotnet/LICENSE.TXT](licenses/dotnet/LICENSE.TXT). The code
   by others in the runtime is listed in
   [licenses/dotnet/THIRD-PARTY-NOTICES.TXT](licenses/dotnet/THIRD-PARTY-NOTICES.TXT), which is
-  also the notices file of runtime.linux-musl-x64.Microsoft.DotNet.ILCompiler 10.0.12, the version
+  also the notices file of runtime.linux-musl-x64.Microsoft.DotNet.ILCompiler 10.0.16, the version
   the agent is compiled with.
 - `ZstdSharp.Port` 0.8.8 and the Zstandard 1.5.7 code it is ported from, as described for the server
   above, which the agent unpacks raw disk images with.
-- OpenSSL 3.5.9, whose libcrypto and libssl the linker takes from Alpine's `openssl-libs-static`
-  package 3.5.9-r1, so the agent's connection to the server needs no library of the machine.
+- OpenSSL 3.5.10, whose libcrypto and libssl the linker takes from Alpine's `openssl-libs-static`
+  package 3.5.10-r0, so the agent's connection to the server needs no library of the machine.
   Copyright (c) 1998-2026 The OpenSSL Project Authors and Copyright (c) 1995-1998 Eric A. Young,
   Tim J. Hudson, under the Apache License 2.0, text in
-  [licenses/openssl/LICENSE.txt](licenses/openssl/LICENSE.txt), from OpenSSL 3.5.9. DDT does not
+  [licenses/openssl/LICENSE.txt](licenses/openssl/LICENSE.txt), from OpenSSL 3.5.10. DDT does not
   change it. The build names the package by this version and takes no other.
 - musl 1.2.6, Alpine's C library, from its `musl-dev` package 1.2.6-r3, which the build names by
   that version too. Copyright (c) 2005-2020 Rich Felker, et al., under the MIT licence, with parts

@@ -8,15 +8,15 @@
 # the context:
 #   docker build -f build/Dockerfile.agent-linux --target export --output artifacts/agent-linux .
 
-# Alpine 3.24 with the .NET SDK 10.0.403. The digest is the tag's of 2026-11-05, so the image is the same every time.
-ARG DOTNET_SDK=mcr.microsoft.com/dotnet/sdk:10.0-alpine@sha256:5562fd626eec39f6f53218f9b7d7856ab7195d51d846568304fbe85071a3b6e6
+# Alpine 3.24 with the .NET SDK 10.0.405. The digest is the tag's of 2026-12-22, so the image is the same every time.
+ARG DOTNET_SDK=mcr.microsoft.com/dotnet/sdk:10.0-alpine@sha256:044eb0d119adb0b9f8a2a9ad039742d61aa70ff17a8e9d67648464250da0193e
 
 FROM ${DOTNET_SDK} AS build
 # NativeAOT links with clang. StaticOpenSslLinking compiles the runtime's OpenSSL shim with cmake against the static
 # libssl and libcrypto, which then are part of the agent, as musl is. THIRD-PARTY-NOTICES.md names both by the
 # versions here. Alpine keeps only its newest build of a package, so this step fails once Alpine has a newer one,
 # and the versions here and in the notices are moved on together.
-ARG OPENSSL=3.5.9-r1
+ARG OPENSSL=3.5.10-r0
 ARG MUSL=1.2.6-r3
 RUN apk add --no-cache clang build-base cmake "openssl-dev=${OPENSSL}" "openssl-libs-static=${OPENSSL}" "musl-dev=${MUSL}"
 WORKDIR /src
